@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+<main>
+  <!-- Breadcrumbs -->
+  <section class="g-bg-gray-light-v5 g-py-50">
+    <div class="container">
+      <div class="d-sm-flex text-center">
+        <div class="align-self-center">
+          <h2 class="h3 g-font-weight-300 w-100 g-mb-10 g-mb-0--md">{{ title }}</h2>
+        </div>
+        <div class="align-self-center ml-auto">
+          <ul class="u-list-inline">
+            <li class="list-inline-item g-mr-5">
+              <a class="u-link-v5 g-color-main g-color-primary--hover" href="{% url 'dev:dashboard' %}">Dashboard</a>
+              <i class="g-color-gray-light-v2 g-ml-5">/</i>
+            </li>
+            <li class="list-inline-item g-mr-5">
+              <a class="u-link-v5 g-color-main g-color-primary--hover" href="{% url 'password_change' %}">Change password</a>
+              <i class="g-color-gray-light-v2 g-ml-5">/</i>
+            </li>
+            <li class="list-inline-item g-color-primary">
+              <a class="u-link-v5 g-color-main g-color-primary--hover" href="{% url 'dev:signout' %}">Sign out</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Breadcrumbs -->
+
+  <section>
+    <div class="container g-pb-5 g-pt-25">
+      <div class="row justify-content-center">
+        <div class="col-sm-12">
+          <h2 class="h6 g-color-black mb-3"><i>My Profile</i></h2>
+          <div class="shortcode-html">
+            <!-- Table Striped Rows -->
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>First Name</th>
+                    <th>Family Name</th>
+                    <th>Date of Birth</th>
+                    <th>GPA</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <form method="post">
+                  {% csrf_token %}
+                  {{ update_profile_form.non_field_errors }}
+                  <tr>
+                    <td>
+                    {% render_field update_profile_form.first_name class="form-control" placeholder=update_profile_form.first_name.label %}
+                    {% for error in update_profile_form.first_name.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field update_profile_form.last_name class="form-control" placeholder=update_profile_form.last_name.label %}
+                    {% for error in update_profile_form.last_name.errors %}
+                       <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field update_profile_form.birth_date class="form-control" placeholder=update_profile_form.birth_date.label %}
+                    {% for error in update_profile_form.birth_date.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td> 
+                    <td>
+                    {% render_field update_profile_form.gpa class="form-control" placeholder=update_profile_form.gpa.label %}
+                    {% for error in update_profile_form.gpa.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td><button type="submit" class="btn btn-sm btn-success" name="profile" value="True"><i class="fa fa-check"></i> Update</i></button></td>
+                  </tr>
+                  </form>
+                </tbody>
+              </table>
+            </div>
+            <!-- End Table Striped Rows -->
+          </div>
+          <br/><br/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container g-py-5">
+      <div class="row justify-content-center">
+        <div class="col-sm-12">
+          <h2 class="h6 g-color-black mb-3"><i>My Tests</i></h2>
+          <div class="shortcode-html">
+            <!-- Table Striped Rows -->
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Listening Score</th>
+                    <th>Reading Score</th>
+                    <th>Writing Score</th>
+                    <th>Speaking Score</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for test in tests %}       
+                  <tr>
+                    <td>{{ test.test_type }}</td>
+                    <td>{{ test.test_date }}</td>
+                    <td>{{ test.listening }}</td>
+                    <td>{{ test.reading }}</td>
+                    <td>{{ test.writing }}</td>
+                    <td>{{ test.speaking }}</td>
+                    <td>
+                      <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger" name="delete_test" value="{{ test.id }}"><i class="fa fa-trash-o"></i> Delete</i></button>
+                      </form>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            <!-- End Table Striped Rows -->
+          </div>
+          <br/>
+          <h2 class="h6 g-color-black mb-3"><i>Add More Tests</i></h2>
+          <div class="shortcode-html">
+            <!-- Table Striped Rows -->
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Listening Score</th>
+                    <th>Reading Score</th>
+                    <th>Writing Score</th>
+                    <th>Speaking Score</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <form method="post">
+                  <tr>
+                    {{ new_test_form.non_field_errors }}
+                    {% csrf_token %}
+                    <td>
+                    {% render_field new_test_form.test_type class="form-control form-control-lg" placeholder=new_test_form.test_type.label %}
+                    {% for error in new_test_form.test_type.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_test_form.test_date class="form-control form-control-sm" placeholder=new_test_form.test_date.label %}
+                    {% for error in new_test_form.test_date.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_test_form.listening class="form-control form-control-sm" placeholder=new_test_form.listening.label %}
+                    {% for error in new_test_form.listening.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_test_form.reading class="form-control form-control-sm" placeholder=new_test_form.reading.label   %}
+                    {% for error in new_test_form.reading.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_test_form.writing class="form-control form-control-sm" placeholder=new_test_form.writing.label   %}
+                    {% for error in new_test_form.writing.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_test_form.speaking class="form-control form-control-sm" placeholder=new_test_form.speaking.label  %}
+                    {% for error in new_test_form.speaking.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td><button type="submit" class="btn btn-sm btn-success" name="add_test" value="True"><i class="fa fa-check"></i> Submit</i></button></td>
+                  </tr>
+                  </form>
+                </tbody>
+              </table>
+            </div>
+            <!-- End Table Striped Rows -->
+          </div>
+          <br/><br/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container g-py-25">
+      <div class="row justify-content-center">
+        <div class="col-sm-12">
+          <h2 class="h6 g-color-black mb-3"><i>My Applications</i></h2>
+          <div class="shortcode-html">
+            <!-- Table Striped Rows -->
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>App. Id</th>
+                    <th>Created at</th>
+                    <th>Deadline</th>
+                    <th>University</th>
+                    <th>Sprint</th>
+                    <th>Fee</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for application in applications %}       
+                  <tr>
+                    <td>{{ application.id }}</td>
+                    <td>{{ application.created_at }}</td>
+                    <td>{{ application.deadline }}</td>
+                    <td>{{ application.university }}</td>
+                    <td>{{ application.get_sprint }}</td>
+                    <td>{{ application.fee }}</td>
+                    <td>{{ application.get_score }}</td>
+                    <td>
+                    {% if application.get_status.name == 'ACTIVE' %}
+                    <span class="u-label u-label-warning g-color-white">{{ application.get_status }}</span>
+                    {% elif application.get_status.name == 'EXPIRED' %}
+                    <span class="u-label u-label-danger g-color-white">{{ application.get_status }}</span>
+                    {% elif application.get_status.name == 'PENDING' %}
+                    <span class="u-label u-label-info g-color-white">{{ application.get_status }}</span>
+                    {% endif %}
+                    </td>
+                    <td>
+                      <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger" name="delete_application" value="{{ application.id }}"><i class="fa fa-trash-o"></i> Delete</button>
+                      </form>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            <!-- End Table Striped Rows -->
+          </div>
+          <br/>
+          <h2 class="h6 g-color-black mb-3"><i>Add More Applications</i></h2>
+          <div class="shortcode-html">
+            <!-- Table Striped Rows -->
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Deadline</th>
+                    <th>University</th>
+                    <th>Fee</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <form method="post">
+                  {{ new_application_form.non_field_errors }}
+                  {% csrf_token %}
+                  <tr>
+                    <td>
+                    {% render_field new_application_form.app_type class="form-control form-control-md" placeholder=new_application_form.app_type.label %}</td>
+                    {% for error in new_application_form.app_type.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_application_form.deadline class="form-control form-control-sm" placeholder=new_application_form.deadline.label %}
+                    {% for error in new_application_form.deadline.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_application_form.university class="form-control form-control-md" placeholder=new_application_form.university.label %}
+                    {% for error in new_application_form.university.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_application_form.fee class="form-control form-control-sm" placeholder=new_application_form.fee.label %}
+                    {% for error in new_application_form.fee.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td><button type="submit" class="btn btn-sm btn-success" name="add_application" value="True"><i class="fa fa-check"></i> Submit</i></button></td>
+                  </tr>
+                  </form>
+                </tbody>
+              </table>
+            </div>
+            <!-- End Table Striped Rows -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %} 

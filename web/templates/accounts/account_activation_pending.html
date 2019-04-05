@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<main>
+  {% include 'accounts/breadcrumbs.html' with title='Account Activation Pending' %}
+  <section class="container g-py-80">
+    <div class="row">
+      <div class="col-sm-8 col-lg-7">
+        <div class="g-brd-around g-brd-gray-light-v4 rounded g-py-40 g-px-20">
+
+          <header class="mb-2">
+            <h6>Thank you for signing up to Education Without Walls Foundation. We have sent you a confirmation email with a link to activate your account.</h6>
+            <h6 class="g-py-15">If you didn't receive the activation email, click on the button below to resend it.</h6>
+          </header>
+
+          <form class="g-py-15" method="post">
+            {% csrf_token %}
+            <div class="row justify-content-between">
+              <div class="col-8 align-self-center"></div>
+              <div class="col-4 align-self-center text-right">
+                <button class="btn btn-md u-btn-primary rounded g-px-25" type="Submit" value="resend">Resend</button>
+              </div>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

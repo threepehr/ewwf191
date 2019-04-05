@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+<main>
+
+  {% include 'accounts/breadcrumbs.html' with title='Scrum Board' %}
+
+  <section>
+    <div class="container g-py-100">
+      <div class="row justify-content-center">
+        <div class="col-sm-12">
+          <span class="d-block g-color-gray-dark-v4 g-font-weight-700 g-font-size-12 text-uppercase mb-2"><i>As of {{ today }}</i></span>
+          {% for data in meta %}
+          {% if forloop.counter0 == 0 %}
+          <h2 class="h6 g-color-black mb-3"><i>Sprint {{ data.0.id }} started on {{ data.0.start_date }} and ends at {{ data.0.end_date }}</i></h2>
+          {% else %}
+          <h2 class="h6 g-color-black mb-3"><i>Sprint {{ data.0.id }} starts on {{ data.0.start_date }} and ends at {{ data.0.end_date }}</i></h2>
+          {% endif %}
+          <div class="shortcode-html">
+            <!-- Table Striped Rows -->
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>App. Id</th>
+                    <th>Created at</th>
+                    <th>Deadline</th>
+                    <th>University</th>
+                    <th>Sprint</th>
+                    <th>Fee</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for application in data.1 %}       
+                  <tr>
+                    <td>{{ application.id }}</td>
+                    <td>{{ application.created_at }}</td>
+                    <td>{{ application.deadline }}</td>
+                    <td>{{ application.university }}</td>
+                    <td>{{ application.get_sprint }}</td>
+                    <td>{{ application.fee }}</td>
+                    <td>{{ application.get_score }}</td>
+                    <td>
+                      {% if application.get_status.name == 'ACTIVE' %}
+                      <span class="u-label u-label-warning g-color-white">{{ application.get_status }}</span>
+                      {% elif application.get_status.name == 'EXPIRED' %}
+                      <span class="u-label u-label-danger g-color-white">{{ application.get_status }}</span>
+                      {% elif application.get_status.name == 'PENDING' %}
+                      <span class="u-label u-label-info g-color-white">{{ application.get_status }}</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            <!-- End Table Striped Rows -->
+          </div>
+          <br/><br/>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
