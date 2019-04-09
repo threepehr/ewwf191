@@ -2,8 +2,9 @@ from django.db                    import models
 from django.dispatch              import receiver
 from django.contrib.auth.models   import BaseUserManager, AbstractBaseUser
 
-# from dev.devmodels.University     import PresentUniversity
-# from django.core.validators       import MinValueValidator, MaxValueValidator
+from web.webmodels.University     import PresentUniversity
+from django.core.validators       import MinValueValidator, MaxValueValidator
+from django.utils.translation     import gettext_lazy as _
 
 class MyUserManager(BaseUserManager):
 
@@ -47,18 +48,22 @@ class MyUser(AbstractBaseUser):
     )
 
     date_of_birth = models.DateField()
+
+    first_name = models.CharField(_('first name'), max_length=30, blank=True)
+    last_name = models.CharField(_('last name'), max_length=150, blank=True)
+
     is_active = models.BooleanField(default=True)
     is_admin = models.BooleanField(default=False)
 
-    # university  = models.ForeignKey(PresentUniversity, on_delete=models.SET_NULL, null = True, verbose_name = 'Current University', default = None) # Many-to-One relationship
-    # gpa         = models.DecimalField(max_digits = 3, decimal_places = 2, verbose_name = 'GPA (Out of 4)', 
-    #                  validators=[MinValueValidator(3), MaxValueValidator(4)], default = 3)
-    # is_verified = models.BooleanField(null = True, default = False)
+    university  = models.ForeignKey(PresentUniversity, on_delete=models.SET_NULL, null = True, verbose_name = 'Current University', default = None) # Many-to-One relationship
+    gpa         = models.DecimalField(max_digits = 3, decimal_places = 2, verbose_name = 'GPA (Out of 4)', 
+                     validators=[MinValueValidator(3), MaxValueValidator(4)], default = 3)
+    is_verified = models.BooleanField(null = True, default = False)
 
     objects = MyUserManager()
 
     USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['date_of_birth']
+    REQUIRED_FIELDS = ['first_name', 'last_name', 'date_of_birth']
 
     def __str__(self):
         return self.email

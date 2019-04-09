@@ -30,6 +30,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'widget_tweaks', # SA
     'django.contrib.admin',
     'django.contrib.auth',
     'web.apps.WebConfig', # SA
@@ -69,6 +70,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'ewwf19.wsgi.application'
 
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'  # SA - For development only
 
 # Database
 # https://docs.djangoproject.com/en/2.1/ref/settings/#databases
@@ -117,6 +119,9 @@ USE_L10N = True
 USE_TZ = True
 
 AUTH_USER_MODEL = 'web.MyUser'               # SA
+LOGIN_URL            = '/web/accounts/signin'     # SA 
+LOGIN_REDIRECT_URL   = '/web/accounts/dashboard'  # SA
+LOGOUT_REDIRECT_URL  = '/web/accounts/signin'     # SA
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/2.1/howto/static-files/

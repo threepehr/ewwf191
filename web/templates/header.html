@@ -18,7 +18,7 @@
 
         <!-- Navigation -->
             <!-- Logo -->
-            <a href="{% url 'dev:index' %}" class="navbar-brand d-flex">
+            <a href="{% url 'web:index' %}" class="navbar-brand d-flex">
               <svg width="86px" height="32px" viewBox="0 0 86 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                 <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                   <g transform="translate(-78.000000, -19.000000)">
@@ -37,37 +37,37 @@
 
             <!-- Home -->
             <li class="nav-item  g-mx-10--lg g-mx-15--xl" data-animation-in="fadeIn" data-animation-out="fadeOut" data-max-width="60%" data-position="left">
-              <a id="mega-menu-home" class="nav-link g-py-7 g-px-0" href="{% url 'dev:index' %}" aria-haspopup="true" aria-expanded="false">Home</a>
+              <a id="mega-menu-home" class="nav-link g-py-7 g-px-0" href="{% url 'web:index' %}" aria-haspopup="true" aria-expanded="false">Home</a>
             </li>
             <!-- End Home -->
 
             <!-- Pages -->
             <li class="hs-has-sub-menu nav-item active g-mx-10--lg g-mx-15--xl" data-animation-in="fadeIn" data-animation-out="fadeOut">
-              <a id="nav-link-pages" class="nav-link g-py-7 g-px-0" href="{% url 'dev:about' %}" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-pages">What We Do</a>
+              <a id="nav-link-pages" class="nav-link g-py-7 g-px-0" href="{% url 'web:about' %}" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-pages">What We Do</a>
 
               <ul class="hs-sub-menu list-unstyled u-shadow-v11 g-brd-top g-brd-primary g-brd-top-2 g-min-width-220 g-mt-18 g-mt-8--lg--scrolling" id="nav-submenu-pages" aria-labelledby="nav-link-pages">
 
                 <!-- pages - pricing -->
                 <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'dev:about' %}">about</a>
+                  <a class="nav-link" href="{% url 'web:about' %}">about</a>
                 </li>
                 <!-- end pages - pricing -->
 
                 <!-- Pages - Pricing -->
                 <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'dev:faq' %}">FAQ</a>
+                  <a class="nav-link" href="{% url 'web:faq' %}">FAQ</a>
                 </li>
                 <!-- End Pages - Pricing -->
 
                 <!-- pages - pricing -->
                 <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'dev:blog' %}">Blog</a>
+                  <a class="nav-link" href="{% url 'web:blog' %}">Blog</a>
                 </li>
                 <!-- end pages - pricing -->
 
                 <!-- Pages - Pricing -->
                 <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'dev:contact' %}">Contact</a>
+                  <a class="nav-link" href="{% url 'web:contact' %}">Contact</a>
                 </li>
                 <!-- End Pages - Pricing -->
 
@@ -77,14 +77,14 @@
 
             <!-- Blog -->
             <li class="nav-item hs-has-sub-menu  g-mx-10--lg g-mx-15--xl" data-animation-in="fadeIn" data-animation-out="fadeOut">
-              <a id="nav-link--blog" class="nav-link g-py-7 g-px-0" href="{% url 'dev:donate' %}" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu--blog">How You Can Help</a>
+              <a id="nav-link--blog" class="nav-link g-py-7 g-px-0" href="{% url 'web:donate' %}" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu--blog">How You Can Help</a>
 
               <ul class="hs-sub-menu list-unstyled u-shadow-v11 g-brd-top g-brd-primary g-brd-top-2 g-min-width-220 g-mt-18 g-mt-8--lg--scrolling" id="nav-submenu--blog" aria-labelledby="nav-link--blog">
                 <!-- Blog - Minimal -->
 
                 <!-- Pages - Pricing -->
                 <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'dev:donate' %}">Donate</a>
+                  <a class="nav-link" href="{% url 'web:donate' %}">Donate</a>
                 </li>
               </ul>
             </li>
@@ -92,22 +92,22 @@
 
             <!-- Members -->
             <li class="nav-item hs-has-sub-menu  g-mx-10--lg g-mx-15--xl" data-animation-in="fadeIn" data-animation-out="fadeOut">
-              <a id="nav-link-demos" class="nav-link g-py-7 g-px-0" href="{% url 'dev:signin' %}" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-demos">Members</a>
+              <a id="nav-link-demos" class="nav-link g-py-7 g-px-0" href="{% url 'web:signin' %}" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-demos">Members</a>
               <ul class="hs-sub-menu list-unstyled u-shadow-v11 g-brd-top g-brd-primary g-brd-top-2 g-min-width-220 g-mt-18 g-mt-8--lg--scrolling" id="nav-submenu-demos" aria-labelledby="nav-link-demos">
                 <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'dev:signin' %}">Signin</a>
+                  <a class="nav-link" href="{% url 'web:signin' %}">Signin</a>
                 </li>
                 <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'dev:signup' %}">Signup</a>
+                  <a class="nav-link" href="{% url 'web:signup' %}">Signup</a>
                 </li>
                 <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'dev:scrumboard' 'IELTS' %}">Ielts Sprint</a>
+                  <a class="nav-link" href="{% url 'web:scrumboard' 'ielts' %}">Ielts Sprint</a>
                 </li>
                 <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'dev:scrumboard' 'TOEFL' %}">Toefl Sprint</a>
+                  <a class="nav-link" href="{% url 'web:scrumboard' 'toefl' %}">Toefl Sprint</a>
                 </li>
                 <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'dev:scrumboard' 'POSTGRAD' %}">Grad Application Sprint</a>
+                  <a class="nav-link" href="{% url 'web:scrumboard' 'postgrad' %}">Grad Application Sprint</a>
                 </li>
               </ul>
             </li>
@@ -118,7 +118,7 @@
         <!-- End Navigation -->
 
         <div class="d-inline-block g-hidden-md-down g-pos-rel g-valign-middle g-pl-30 g-pl-0--lg">
-          <a class="btn u-btn-outline-primary g-font-size-13 text-uppercase g-py-10 g-px-15" href="{% url 'dev:donate' %}">Donate Now</a>
+          <a class="btn u-btn-outline-primary g-font-size-13 text-uppercase g-py-10 g-px-15" href="{% url 'web:donate' %}">Donate Now</a>
         </div>
       </div>
     </nav>

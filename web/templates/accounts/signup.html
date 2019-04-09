@@ -24,10 +24,6 @@
             {% for error in form.non_field_errors %}
                 <span style="color:red">{{ error | striptags }}</span>
             {% endfor %}
-            <div class="mb-4">
-              <span style="color:red">{{ form.username.errors | striptags | linebreaks }}</span>
-              {% render_field form.username class="form-control g-color-black g-bg-white g-bg-white--focus g-brd-gray-light-v4 g-brd-primary--hover rounded g-py-15 g-px-15" placeholder=form.username.label %}
-            </div>
             <div class="row">
               <div class="col-xs-12 col-sm-6 mb-4">
                 <span style="color:red">{{ form.first_name.errors | striptags }}</span>
@@ -40,14 +36,18 @@
               </div>
             </div>
 
-            <div class="mb-4">
-                <span style="color:red">{{ form.university.errors | striptags | linebreaks }}</span>
-                {% render_field form.university class="form-control g-color-black g-bg-white g-bg-white--focus g-brd-gray-light-v4 g-brd-primary--hover rounded g-py-15 g-px-15" placeholder=form.university.label %}
+            <div class="row">
+              <div class="col-xs-12 col-sm-12 mb-4">
+                <span style="color:red">{{ form.date_of_birth.errors | striptags | linebreaks }}</span>
+                {% render_field form.date_of_birth class="form-control g-color-black g-bg-white g-bg-white--focus g-brd-gray-light-v4 g-brd-primary--hover rounded g-py-15 g-px-15" placeholder=form.date_of_birth.label %}
+              </div>
             </div>
 
-            <div class="mb-4">
+            <div class="row">
+              <div class="col-xs-12 col-sm-12 mb-4">
                 <span style="color:red">{{ form.emails.errors | striptags | linebreaks }}</span>
                 {% render_field form.email class="form-control g-color-black g-bg-white g-bg-white--focus g-brd-gray-light-v4 g-brd-primary--hover rounded g-py-15 g-px-15" placeholder=form.email.label %}
+               </div>
             </div>
 
             <div class="row">
@@ -72,7 +72,7 @@
           <!-- End Form -->
 
           <footer class="text-center">
-            <p class="g-color-gray-dark-v5 g-font-size-13 mb-0">Already have an account? <a class="g-font-weight-600" href="{% url 'dev:signin' %}">Sign in</a>
+            <p class="g-color-gray-dark-v5 g-font-size-13 mb-0">Already have an account? <a class="g-font-weight-600" href="{% url 'web:signin' %}">Sign in</a>
             </p>
           </footer>
         </div>
