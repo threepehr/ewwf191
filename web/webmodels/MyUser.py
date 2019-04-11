@@ -1,8 +1,7 @@
 from django.db                    import models
 from django.dispatch              import receiver
-from django.contrib.auth.models   import BaseUserManager, AbstractBaseUser
-
 from web.webmodels.University     import PresentUniversity
+from django.contrib.auth.models   import BaseUserManager, AbstractBaseUser
 from django.core.validators       import MinValueValidator, MaxValueValidator
 from django.utils.translation     import gettext_lazy as _
 
@@ -47,7 +46,7 @@ class MyUser(AbstractBaseUser):
         unique=True,
     )
 
-    date_of_birth = models.DateField()
+    date_of_birth = models.DateField(_('Date of Birth (YYYY-MM-DD)'))
 
     first_name = models.CharField(_('first name'), max_length=30, blank=True)
     last_name = models.CharField(_('last name'), max_length=150, blank=True)
@@ -55,7 +54,8 @@ class MyUser(AbstractBaseUser):
     is_active = models.BooleanField(default=True)
     is_admin = models.BooleanField(default=False)
 
-    university  = models.ForeignKey(PresentUniversity, on_delete=models.SET_NULL, null = True, verbose_name = 'Current University', default = None) # Many-to-One relationship
+    university  = models.ForeignKey(PresentUniversity, on_delete=models.SET_NULL, null = True, 
+                     verbose_name = 'Current University', default = None) # Many-to-One relationship
     gpa         = models.DecimalField(max_digits = 3, decimal_places = 2, verbose_name = 'GPA (Out of 4)', 
                      validators=[MinValueValidator(3), MaxValueValidator(4)], default = 3)
     is_verified = models.BooleanField(null = True, default = False)

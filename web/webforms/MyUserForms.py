@@ -1,6 +1,7 @@
 from django                    import forms 
 from web.webmodels.MyUser      import MyUser
-from django.contrib.auth.forms import ReadOnlyPasswordHashField
+from django.utils.translation  import gettext as _
+from django.contrib.auth.forms import ReadOnlyPasswordHashField, PasswordResetForm
 
 class UserCreationForm(forms.ModelForm):
 
@@ -55,3 +56,18 @@ class UserChangeForm(forms.ModelForm):
       if commit:
          user.save()
       return user
+
+class MyPasswordResetForm(PasswordResetForm): 
+
+   email = forms.EmailField(label=_("Email"), max_length=254)
+   date_of_birth = forms.DateField()
+
+   # TODO: Overwrite the clean method!
+   # Currently, I get the date_of_birth, but don't
+   # check it's value!
+
+
+
+
+
+

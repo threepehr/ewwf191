@@ -20,7 +20,7 @@ from django.contrib.auth.views import PasswordResetConfirmView
 from django.contrib.auth.views import PasswordResetCompleteView
 
 from web.webviews.auth    import MyLoginView, MyLogoutView
-from web.webviews.auth    import pending, sign_up, activate
+from web.webviews.auth    import pending, sign_up, activate, MyPasswordResetView
 
 app_name = 'web'
 
@@ -55,17 +55,17 @@ urlpatterns = [
    path('accounts/dashboard/', dashboard, name='dashboard'),
    path('accounts/scrumboard/<str:scrum_type>/', scrumboard, name='scrumboard'),
 
-   path('accounts/activation/pending/', pending, name='pending'),
+   path('accounts/activation/pending/<str:epoch>/', pending,  name='pending'),
    path('accounts/activate/<uidb64>/<token>/', activate, name='activate'),
 
    path('accounts/signout/', MyLogoutView.as_view(), name='signout'),
-   path('accounts/signin/', MyLoginView.as_view(template_name='accounts/signin.html', redirect_field_name = 'dashboard'),  name='signin'),
+   path('accounts/signin/',  MyLoginView.as_view(template_name='accounts/signin.html', redirect_field_name = 'dashboard'),  name='signin'),
 
    path('accounts/password_change/',         PasswordChangeView.as_view(template_name='accounts/password_change_form.html', 
                                                 success_url=reverse_lazy('web:password_change_done')),                                   name='password_change'),
    path('accounts/password_change/done/',    PasswordChangeDoneView.as_view(template_name='accounts/password_change_done.html'),         name='password_change_done'),
    path('accounts/password_reset/done/',     PasswordResetDoneView.as_view(template_name='accounts/password_reset_done.html'),           name='password_reset_done'),
-   path('accounts/password_reset/',          PasswordResetView.as_view(template_name='accounts/password_reset_form.html',
+   path('accounts/password_reset/',          MyPasswordResetView.as_view(template_name='accounts/password_reset_form.html',
                                                 email_template_name='accounts/password_reset_email.html',
                                                 success_url=reverse_lazy('web:password_reset_done')),                                    name='password_reset'),
    path('accounts/reset/<uidb64>/<token>/',  PasswordResetConfirmView.as_view(template_name='accounts/password_reset_confirm.html',

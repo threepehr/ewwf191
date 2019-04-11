@@ -8,14 +8,19 @@ from django.contrib.sites.shortcuts     import get_current_site
 from django.contrib.auth                import login, authenticate
 from web.webforms.MyUserForms           import UserCreationForm 
 from django.utils.encoding              import force_bytes, force_text
+from django.contrib.auth                import login, authenticate
+from web.webforms.MyUserForms           import MyPasswordResetForm 
 
 from web.webmodels.MyUser               import MyUser
 from django.contrib.auth.views          import LoginView
 from django.contrib.auth.views          import LogoutView
+from django.contrib.auth.views          import PasswordResetView
 
 from django.utils.http                  import urlsafe_base64_encode
 from django.utils.http                  import urlsafe_base64_decode
 from django.http                        import HttpResponseRedirect
+
+import time
 
 def send_activation_email(request, user):
  
@@ -43,10 +48,9 @@ class MyLoginView(LoginView):
          # This is the only place to login the users        
          login(self.request, user) 
          return HttpResponseRedirect(self.get_success_url())
-      return redirect('/web/accounts/activation/pending/') 
 
-class MyLogoutView(LogoutView):
-   pass
+      send_activation_email(self.request, user)
+      return redirect('/web/accounts/activation/pending/' + str(int(time.time()) - 1500000000) + '/') 
 
 def sign_up(request):
 
@@ -83,16 +87,15 @@ def activate(request, uidb64, token):
 
    return render(request, 'accounts/account_activation_invalid.html') 
 
-def pending(request, email=None): 
-
-   user = request.user
-   if user is None:
-      return HttpResponseRedirect('/web/accounts/signin') 
-
-   if request.method == 'POST': # This needs to be revised!
-      print('Hello?!')
-      # Send out activation email
-      send_activation_email(request, user)
-         
+def pending(request, epoch): 
+   curr = int(time.time())
+   if curr > int(epoch) + 1500000000 + 5:
+      return redirect('/web/accounts/signin/')
    return render(request, 'accounts/account_activation_pending.html') 
+
+class MyLogoutView(LogoutView):
+   pass
+
+class MyPasswordResetView(PasswordResetView):
+   form_class = MyPasswordResetForm
 
