@@ -2,7 +2,7 @@ from django.utils         import six
 from django.contrib       import admin
 from web.webmodels.Scrum  import Scrum 
 from django.views.generic import TemplateView
-from django.urls          import include, path
+from django.urls          import include, path, reverse_lazy
 
 from web.webviews.dashboard    import dashboard
 from web.webviews.scrumboard   import scrumboard
@@ -20,11 +20,11 @@ from django.contrib.auth.views import PasswordResetConfirmView
 from django.contrib.auth.views import PasswordResetCompleteView
 
 from web.webviews.auth    import MyLoginView, MyLogoutView
-from web.webviews.auth    import pending, signup, activate
+from web.webviews.auth    import pending, sign_up, activate
 
 app_name = 'web'
 
-TOKEN_GENERATOR          = None
+token_generator          = None
 
 DB_SCRUM_TYPES           = {}
 DB_SCRUM_TYPE_IELTS      = None
@@ -51,7 +51,7 @@ urlpatterns = [
    path('how-you-can-help/get-involved/', TemplateView.as_view(template_name='get-involved.html'), name='get-involved'),
    path('organization/blog/',             TemplateView.as_view(template_name='blog.html'),         name='blog'),
 
-   path('accounts/signup/', signup, name='signup'),
+   path('accounts/signup/', sign_up, name='signup'),
    path('accounts/dashboard/', dashboard, name='dashboard'),
    path('accounts/scrumboard/<str:scrum_type>/', scrumboard, name='scrumboard'),
 
@@ -61,12 +61,15 @@ urlpatterns = [
    path('accounts/signout/', MyLogoutView.as_view(), name='signout'),
    path('accounts/signin/', MyLoginView.as_view(template_name='accounts/signin.html', redirect_field_name = 'dashboard'),  name='signin'),
 
-   path('accounts/password_change/',         PasswordChangeView.as_view(template_name='accounts/password_change_form.html'),             name='password_change'),
+   path('accounts/password_change/',         PasswordChangeView.as_view(template_name='accounts/password_change_form.html', 
+                                                success_url=reverse_lazy('web:password_change_done')),                                   name='password_change'),
    path('accounts/password_change/done/',    PasswordChangeDoneView.as_view(template_name='accounts/password_change_done.html'),         name='password_change_done'),
    path('accounts/password_reset/done/',     PasswordResetDoneView.as_view(template_name='accounts/password_reset_done.html'),           name='password_reset_done'),
    path('accounts/password_reset/',          PasswordResetView.as_view(template_name='accounts/password_reset_form.html',
-                                                                           email_template_name='accounts/password_reset_email.html'),    name='password_reset'),
-   path('accounts/reset/<uidb64>/<token>/',  PasswordResetConfirmView.as_view(template_name='accounts/password_reset_confirm.html'),     name='password_reset_confirm'),
+                                                email_template_name='accounts/password_reset_email.html',
+                                                success_url=reverse_lazy('web:password_reset_done')),                                    name='password_reset'),
+   path('accounts/reset/<uidb64>/<token>/',  PasswordResetConfirmView.as_view(template_name='accounts/password_reset_confirm.html',
+                                                success_url=reverse_lazy('web:password_reset_complete')),                                name='password_reset_confirm'),
    path('accounts/reset/done/',              PasswordResetCompleteView.as_view(template_name='accounts/password_reset_complete.html'),   name='password_reset_complete'),
 
 ]
@@ -85,7 +88,7 @@ def dev_init():
    from web.webmodels.Scrum              import Scrum 
    from web.webmodels.ApplicationStatus  import ApplicationStatus
 
-   global TOKEN_GENERATOR
+   global token_generator 
 
    global DB_SCRUM_TYPES
    global DB_SCRUM_TYPE_IELTS 
@@ -126,7 +129,7 @@ def dev_init():
    DB_APP_TYPES['toefl']    = DB_APP_TYPE_TOEFL
    DB_APP_TYPES['postgrad'] = DB_APP_TYPE_POSTGRAD
 
-   TOKEN_GENERATOR = TokenGenerator()
+   token_generator = TokenGenerator()
 
    print('>> dev init completed <<')
 

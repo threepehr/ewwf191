@@ -17,10 +17,21 @@ from django.utils.http                  import urlsafe_base64_encode
 from django.utils.http                  import urlsafe_base64_decode
 from django.http                        import HttpResponseRedirect
 
-def user_is_not_verified(user):
-   if user.is_verified is not True:
-      return True 
-   return False 
+def send_activation_email(request, user):
+ 
+   from web.urls import token_generator
+   
+   subject = 'Education Without Walls - Activate your account'
+   body = render_to_string('accounts/account_activation_email.html', {
+         'user'  : user,
+         'domain': get_current_site(request).domain,
+         'token' : token_generator.make_token(user),
+         'uid'   : urlsafe_base64_encode(force_bytes(user.pk)).decode(),
+      }
+   )
+
+   email = EmailMessage(subject, body, to=[user.email])
+   email.send()
 
 class MyLoginView(LoginView):
 
@@ -29,42 +40,29 @@ class MyLoginView(LoginView):
       """Security check complete. Log the user in."""
       user = form.get_user() 
       if user.is_verified:
-         login(self.request, user)
+         # This is the only place to login the users        
+         login(self.request, user) 
          return HttpResponseRedirect(self.get_success_url())
       return redirect('/web/accounts/activation/pending/') 
 
 class MyLogoutView(LogoutView):
    pass
 
-# Registration page
-def signup(request):
+def sign_up(request):
 
    if request.method == 'POST':
       form = UserCreationForm(request.POST)
-      print(form.errors)
       if form.is_valid():
          form.save()
          username = form.cleaned_data.get('email')
          raw_password = form.cleaned_data.get('password1')
          user = authenticate(username=username, password=raw_password)
-
          # Send out activation email
-         from web.urls import TOKEN_GENERATOR
-         subject = 'Education Without Walls - Activate your account'
-         body = render_to_string('accounts/account_activation_email.html', {
-                'user'  : user,
-                'domain': get_current_site(request).domain,
-                'token' : TOKEN_GENERATOR.make_token(user),
-                'uid'   : urlsafe_base64_encode(force_bytes(user.pk)).decode(),
-            }
-         )
-         email = EmailMessage(subject, body, to=[user.email])
-         email.send()
-
-         login(request, user)
+         send_activation_email(request, user)
          return redirect('/web/accounts/activation/pending/') 
+      print(form.errors) 
    else: 
-      # Treat rest of request as GET
+      # Treat everything else as GET request
       form = UserCreationForm()
 
    return render(request, 'accounts/signup.html', {'form': form})
@@ -85,25 +83,16 @@ def activate(request, uidb64, token):
 
    return render(request, 'accounts/account_activation_invalid.html') 
 
-@login_required 
-@user_passes_test(user_is_not_verified, login_url='web:dashboard', redirect_field_name=None) 
-def pending(request): 
+def pending(request, email=None): 
 
    user = request.user
+   if user is None:
+      return HttpResponseRedirect('/web/accounts/signin') 
+
    if request.method == 'POST': # This needs to be revised!
       print('Hello?!')
       # Send out activation email
-      from web.urls import TOKEN_GENERATOR
-      subject = 'Education Without Walls - Activate your account'
-      body = render_to_string('accounts/account_activation_email.html', {
-         'user'  : user,
-         'domain': get_current_site(request).domain,
-         'token' : TOKEN_GENERATOR.make_token(user),
-         'uid'   : urlsafe_base64_encode(force_bytes(user.pk)).decode(),
-         }
-      )
-      email = EmailMessage(subject, body, to=[user.email])
-      email.send()
+      send_activation_email(request, user)
          
    return render(request, 'accounts/account_activation_pending.html') 
 

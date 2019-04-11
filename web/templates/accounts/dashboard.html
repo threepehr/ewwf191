@@ -68,8 +68,8 @@
                     {% endfor %}
                     </td>
                     <td>
-                    {% render_field update_profile_form.birth_date class="form-control" placeholder=update_profile_form.birth_date.label %}
-                    {% for error in update_profile_form.birth_date.errors %}
+                    {% render_field update_profile_form.date_of_birth class="form-control" placeholder=update_profile_form.date_of_birth.label %}
+                    {% for error in update_profile_form.date_of_birth.errors %}
                     <span class="help-block">{{ error }}</span>
                     {% endfor %}
                     </td> 

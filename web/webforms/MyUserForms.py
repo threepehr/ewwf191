@@ -42,15 +42,16 @@ class UserChangeForm(forms.ModelForm):
    the user, but replaces the password field with admin's
    password hash display field.
    """
-   password = ReadOnlyPasswordHashField()
-
    class Meta:
       model = MyUser
-      fields = ('email', 'password', 'date_of_birth', 'is_active', 'is_admin')
+      fields = ('date_of_birth', 'first_name', 'last_name', 'gpa')
 
-   def clean_password(self):
-      # Regardless of what the user provides, return the initial value.
-      # This is done here, rather than on the field, because the
-      # field does not have access to the initial value
-      return self.initial["password"]
-
+   def save(self, commit=True):
+      user = super().save(commit=False)
+      user.first_name = self.cleaned_data['first_name']
+      user.last_name = self.cleaned_data['last_name']
+      user.date_on_birth = self.cleaned_data['date_of_birth']
+      user.gpa = self.cleaned_data['gpa']
+      if commit:
+         user.save()
+      return user

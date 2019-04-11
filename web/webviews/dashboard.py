@@ -4,6 +4,7 @@ from django.views                        import generic
 from datetime                            import datetime
 from web.webmodels.Application           import Application 
 from django.http                         import HttpResponse
+from web.webforms.MyUserForms            import UserChangeForm 
 from django.contrib.auth.decorators      import login_required
 from django.contrib.auth.decorators      import user_passes_test
 from django.shortcuts                    import render, redirect
@@ -11,20 +12,14 @@ from web.webmodels.Language              import LanguageTestResult
 from web.webforms.ApplicationForms       import ApplicationCreationForm
 from web.webforms.LanguageForms          import LanguageTestCreationForm
 
-def user_is_activated(user):
-   if user.is_verified is True:
-      return True  
-   return False 
-
 # dashboard page
 @login_required 
-@user_passes_test(user_is_activated, login_url='web:pending_activation', redirect_field_name=None) 
 def dashboard(request):
 
    # Initialize user specific data
    user = request.user
       
-   update_profile_form  = DevUserInfoForm(instance = user) 
+   update_profile_form  = UserChangeForm(instance = user) 
    new_test_form        = LanguageTestCreationForm()
    new_application_form = ApplicationCreationForm() 
 
@@ -32,10 +27,10 @@ def dashboard(request):
 
       if ('profile' in request.POST):
          print('request.POST:', request.POST)
-         update_profile_form  = DevUserInfoForm(request.POST, instance = user)
+         update_profile_form  = UserChangeForm(request.POST, instance = user)
          if update_profile_form.is_valid():
             update_profile_form.save()
-            update_profile_form = DevUserInfoForm(instance = user) 
+            update_profile_form = UserChangeForm(instance = user) 
 
       elif ('add_test' in request.POST): 
          print('request.POST:', request.POST)
