@@ -75,8 +75,8 @@ def activate(request, uidb64, token):
    except(TypeError, ValueError, OverflowError, User.DoesNotExist):
       user = None 
 
-   from web.urls import TOKEN_GENERATOR
-   if user is not None and TOKEN_GENERATOR.check_token(user, token):
+   from web.urls import token_generator
+   if user is not None and token_generator.check_token(user, token):
       _form = UserCreationForm(instance = user)
       _form.activate(True)
       return render(request, 'accounts/account_activation_done.html') 
