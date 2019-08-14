@@ -7,12 +7,6 @@ from web.webmodels.Language       import LanguageTestResult
 
 class LanguageTestCreationForm(forms.ModelForm):
 
-   applicant = None
-
-   def __init__(self, applicant = None, *args, **kwargs):
-      self.applicant = applicant 
-      super(LanguageTestCreationForm, self).__init__(*args, **kwargs)
-
    class Meta:
 
       model = LanguageTestResult 
@@ -27,21 +21,27 @@ class LanguageTestCreationForm(forms.ModelForm):
 
    def clean(self):
 
+      cleaned_data = super(LanguageTestCreationForm, self).clean()
+
       if LanguageTestResult.objects.filter(applicant = self.applicant).filter(test_type = self.cleaned_data['test_type']).exists():
          raise ValidationError(_('You cannot have more than one test result of the same type.'), code = 'Test Type Overflow')
 
-   def save(self, commit=True):
+      return cleaned_data
 
-      test = super(LanguageTestCreationForm, self).save(commit = False)
+   def save(self, applicant, commit=True):
 
-      test.applicant  = self.applicant 
-      test.created_at = date.today()
-      test.writing    = self.cleaned_data['writing']
-      test.reading    = self.cleaned_data['reading']
-      test.speaking   = self.cleaned_data['speaking']
-      test.test_type  = self.cleaned_data['test_type']
-      test.listening  = self.cleaned_data['listening']
+      instance = super(LanguageTestCreationForm, self).save(commit = False)
+
+      instance.applicant  = applicant 
+      instance.created_at = date.today()
+      instance.writing    = self.cleaned_data['writing']
+      instance.reading    = self.cleaned_data['reading']
+      instance.speaking   = self.cleaned_data['speaking']
+      instance.test_type  = self.cleaned_data['test_type']
+      instance.listening  = self.cleaned_data['listening']
       
       if commit:
-         test.save()
-      return test 
+         instance.save()
+
+      return instance 
+

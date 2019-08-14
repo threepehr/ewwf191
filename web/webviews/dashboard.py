@@ -34,16 +34,16 @@ def dashboard(request):
 
       elif ('add_test' in request.POST): 
          print('request.POST:', request.POST)
-         new_test_form = LanguageTestCreationForm(data = request.POST, applicant = user)
+         new_test_form = LanguageTestCreationForm(data = request.POST) 
          if new_test_form.is_valid():
-            new_test_form.save()
+            new_test_form.save(applicant = user)
             new_test_form = LanguageTestCreationForm()
 
       elif ('add_application' in request.POST): 
          print('request.POST:', request.POST)
-         new_application_form = ApplicationCreationForm(data = request.POST, applicant = user)
+         new_application_form = ApplicationCreationForm(data = request.POST) 
          if new_application_form.is_valid():
-            new_application_form.save()
+            new_application_form.save(applicant = user)
             new_application_form = ApplicationCreationForm() 
 
       elif ('delete_test' in request.POST and len(request.POST) == 2):
@@ -69,11 +69,15 @@ def dashboard(request):
 
          'update_profile_form'       : update_profile_form, 
 
-         'tests'                : tests,
-         'applications'         : applications,
+         'tests'                     : tests,
+         'applications'              : applications,
 
          'new_test_form'             : new_test_form,
          'new_application_form'      : new_application_form,
       }
    )
+
+   # Acting as get request
+   form = UserActivationResendForm()
+   return render(request, 'accounts/account_activation_pending.html', { 'form' : form }) 
 

@@ -1,15 +1,16 @@
 from django         import forms 
 from django.contrib import admin
-from web.models     import MyUser
+
+from web.webmodels.MyUser     import MyUser
 
 from web.webmodels.Scrum      import Scrum 
-from web.webmodels.Country    import Country
+from web.webmodels.MyUser     import Country
 from web.webmodels.Language   import TestType
 from web.webmodels.University import PresentUniversity 
 from web.webmodels.University import ProspectUniversity 
 
-from web.webmodels.Application        import Application
-from web.webmodels.ApplicationStatus  import ApplicationStatus
+from web.webmodels.Application  import Application
+from web.webmodels.Application  import ApplicationStatus
 
 from web.webmodels.Language           import LanguageTestResult 
 from web.webmodels.Language           import LanguageTestRequirement 
@@ -55,7 +56,7 @@ class UserAdmin(BaseUserAdmin):
     list_filter = ('is_admin',)
     fieldsets = (
         (None, {'fields': ('email', 'password')}),
-        ('Personal info', {'fields': ('first_name', 'last_name', 'date_of_birth',)}),
+        ('Personal info', {'fields': ('first_name', 'last_name', 'date_of_birth', 'gpa')}),
         ('Permissions', {'fields': ('is_admin', 'is_verified')}),
     )
     # add_fieldsets is not a standard ModelAdmin attribute. UserAdmin

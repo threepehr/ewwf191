@@ -118,7 +118,7 @@ USE_L10N = True
 
 USE_TZ = True
 
-AUTH_USER_MODEL = 'web.MyUser'               # SA
+AUTH_USER_MODEL      = 'web.MyUser'               # SA
 LOGIN_URL            = '/web/accounts/signin'     # SA 
 LOGIN_REDIRECT_URL   = '/web/accounts/dashboard'  # SA
 LOGOUT_REDIRECT_URL  = '/web/accounts/signin'     # SA

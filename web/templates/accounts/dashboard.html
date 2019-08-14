@@ -15,10 +15,6 @@
         <div class="align-self-center ml-auto">
           <ul class="u-list-inline">
             <li class="list-inline-item g-mr-5">
-              <a class="u-link-v5 g-color-main g-color-primary--hover" href="{% url 'web:dashboard' %}">Dashboard</a>
-              <i class="g-color-gray-light-v2 g-ml-5">/</i>
-            </li>
-            <li class="list-inline-item g-mr-5">
               <a class="u-link-v5 g-color-main g-color-primary--hover" href="{% url 'web:password_change' %}">Change password</a>
               <i class="g-color-gray-light-v2 g-ml-5">/</i>
             </li>
@@ -240,12 +236,14 @@
                     <td>{{ application.fee }}</td>
                     <td>{{ application.get_score }}</td>
                     <td>
-                    {% if application.get_status.name == 'ACTIVE' %}
-                    <span class="u-label u-label-warning g-color-white">{{ application.get_status }}</span>
-                    {% elif application.get_status.name == 'EXPIRED' %}
-                    <span class="u-label u-label-danger g-color-white">{{ application.get_status }}</span>
-                    {% elif application.get_status.name == 'PENDING' %}
-                    <span class="u-label u-label-info g-color-white">{{ application.get_status }}</span>
+                    {% if application.get_status.name == 'active' %}
+                    <span class="u-label u-label-warning g-color-white">{{ application.get_status.name }}</span>
+                    {% elif application.get_status.name == 'expired' %}
+                    <span class="u-label u-label-danger g-color-white">{{ application.get_status.name }}</span>
+                    {% elif application.get_status.name == 'queued' %}
+                    <span class="u-label u-label-info g-color-white">{{ application.get_status.name }}</span>
+                    {% else %}
+                    <span>{{ Unknown }}</span>
                     {% endif %}
                     </td>
                     <td>

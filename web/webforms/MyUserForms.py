@@ -12,7 +12,7 @@ class UserCreationForm(forms.ModelForm):
 
    class Meta:
       model = MyUser
-      fields = ('email', 'date_of_birth', 'first_name', 'last_name')
+      fields = ('email',) 
 
    def clean_password2(self):
       # Check that the two password entries match
@@ -24,17 +24,10 @@ class UserCreationForm(forms.ModelForm):
 
    def save(self, commit=True):
       # Save the provided password in hashed format
-      user = super().save(commit=False)
+      user = super(UserCreationForm, self).save(commit=False)
       user.set_password(self.cleaned_data["password1"])
       if commit:
          user.save()
-      return user
-
-   def activate(self, is_verified = False):
-      # user = super(MyUserInfoForm, self).save(commit = False)
-      user = super().save(commit=False)
-      user.is_verified = is_verified 
-      user.save()
       return user
 
 class UserChangeForm(forms.ModelForm):
@@ -48,7 +41,7 @@ class UserChangeForm(forms.ModelForm):
       fields = ('date_of_birth', 'first_name', 'last_name', 'gpa')
 
    def save(self, commit=True):
-      user = super().save(commit=False)
+      user = super(UserChangeForm, self).save(commit=False)
       user.first_name = self.cleaned_data['first_name']
       user.last_name = self.cleaned_data['last_name']
       user.date_on_birth = self.cleaned_data['date_of_birth']
@@ -57,17 +50,8 @@ class UserChangeForm(forms.ModelForm):
          user.save()
       return user
 
-class MyPasswordResetForm(PasswordResetForm): 
+class UserActivationResendForm(forms.Form):
 
    email = forms.EmailField(label=_("Email"), max_length=254)
-   date_of_birth = forms.DateField()
-
-   # TODO: Overwrite the clean method!
-   # Currently, I get the date_of_birth, but don't
-   # check it's value!
-
-
-
-
 
 

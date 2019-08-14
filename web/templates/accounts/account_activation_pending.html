@@ -12,9 +12,37 @@
       <div class="col-sm-8 col-lg-7">
         <div class="g-brd-around g-brd-gray-light-v4 rounded g-py-40 g-px-20">
           <header class="mb-2">
-            <h6>Thank you for signing up to Education Without Walls Foundation. We have sent you a confirmation email with a link to activate your account. Please check your email spam folder as well.</h6>
+            <h6>Thank you for signing up to Education Without Walls Foundation. We have sent you a confirmation email with a link to activate your account. Please check your inbox spam folder as well.</h6>
             <!-- <h6 class="g-py-15">If you didn't receive the activation email, click on the button below to resend it.</h6> -->
           </header>
+          {% if form %}
+          <form method="post">
+          {% csrf_token %}
+          <header class="mb-2">
+            <h6 class="g-py-15">If you haven't received the activation email yet, you can request to resend the activation email by providing your email address below.</h6>
+          </header>
+          {% for error in form.non_field_errors %}
+          <span style="color:red">{{ error | striptags }}</span>
+          {% endfor %}
+          <div class="g-mb-20">
+            <label class="g-color-text-light-v1 g-font-weight-500">Email Address</label>
+            <div class="input-group">
+              <span class="input-group-prepend g-width-50 g-brd-secondary-light-v2 g-bg-secondary g-rounded-right-0">
+                <div class="input-group-text justify-content-center w-100 g-bg-secondary g-brd-secondary-light-v2">
+                  <i class="icon-education-166 u-line-icon-pro"></i>
+                </div>
+              </span>
+              <span style="color:red">{{ form.username.errors | striptags | linebreaks }}</span>
+              {% render_field form.email class="form-control g-brd-secondary-light-v2 g-bg-secondary g-bg-secondary-dark-v1--focus g-rounded-left-0 g-px-20 g-py-12" %} 
+            </div>
+          </div>
+          <div class="g-mb-20">
+            <div class="d-flex justify-content-end align-items-center">
+              <button type="submit" class="btn u-shadow-v33 g-color-white g-bg-primary g-bg-main--hover g-font-size-default rounded g-px-25 g-py-7">Resend</button>
+            </div>
+          </div>
+          </form>
+          {% endif %}
         </div>
       </div>
     </div>

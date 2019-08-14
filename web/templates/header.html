@@ -1,127 +1,276 @@
 {% load static %}
-{% load widget_tweaks %}
 
-<!-- Header -->
-<header id="js-header" class="u-header u-header--static">
-  <div class="u-header__section u-header__section--light g-bg-white g-transition-0_3 g-py-10">
-    <nav class="js-mega-menu navbar navbar-expand-lg hs-menu-initialized hs-menu-horizontal">
-      <div class="container">
-        <!-- Responsive Toggle Button -->
-        <button class="navbar-toggler navbar-toggler-right btn g-line-height-1 g-brd-none g-pa-0 g-pos-abs g-top-minus-3 g-right-0" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navBar" data-toggle="collapse" data-target="#navBar">
-          <span class="hamburger hamburger--slider">
-        <span class="hamburger-box">
-          <span class="hamburger-inner"></span>
-          </span>
-          </span>
-        </button>
-        <!-- End Responsive Toggle Button -->
-
-        <!-- Navigation -->
-            <!-- Logo -->
-            <a href="{% url 'web:index' %}" class="navbar-brand d-flex">
-              <svg width="86px" height="32px" viewBox="0 0 86 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                  <g transform="translate(-78.000000, -19.000000)">
-                    <g transform="translate(78.000000, 19.000000)">
-                      <path class="g-fill-primary" d="M0,0 L19.2941176,0 L19.2941176,0 C23.7123956,-8.11624501e-16 27.2941176,3.581722 27.2941176,8 L27.2941176,27.2941176 L8,27.2941176 L8,27.2941176 C3.581722,27.2941176 5.41083001e-16,23.7123956 0,19.2941176 L0,0 Z"></path>
-                      <path class="g-fill-white" d="M21.036662,24.8752523 L20.5338647,22.6659916 L20.3510293,22.6659916 C19.8533083,23.4481246 19.1448284,24.0626484 18.2255681,24.5095816 C17.3063079,24.9565147 16.2575544,25.1799779 15.0792761,25.1799779 C13.0376043,25.1799779 11.5139914,24.672107 10.5083918,23.6563498 C9.50279224,22.6405927 9,21.1017437 9,19.0397567 L9,8.02392554 L12.6109986,8.02392554 L12.6109986,18.4150692 C12.6109986,19.7050808 12.8750915,20.6725749 13.4032852,21.3175807 C13.9314789,21.9625865 14.7593086,22.2850846 15.886799,22.2850846 C17.3901196,22.2850846 18.4947389,21.8356188 19.2006901,20.9366737 C19.9066413,20.0377286 20.2596117,18.5318912 20.2596117,16.4191164 L20.2596117,8.02392554 L23.855374,8.02392554 L23.855374,24.8752523 L21.036662,24.8752523 Z"></path>
-                      <path class="g-fill-main" d="M44.4764678,24.4705882 L40.8807055,24.4705882 L40.8807055,14.1099172 C40.8807055,12.809748 40.6191519,11.8397145 40.096037,11.1997875 C39.5729221,10.5598605 38.7425531,10.2399018 37.6049051,10.2399018 C36.0914269,10.2399018 34.9842682,10.6868282 34.2833958,11.5806945 C33.5825234,12.4745608 33.2320924,13.9727801 33.2320924,16.0753974 L33.2320924,24.4705882 L29.6515664,24.4705882 L29.6515664,7.61926145 L32.4550421,7.61926145 L32.9578394,9.8285222 L33.1406747,9.8285222 C33.6485533,9.02607405 34.3697301,8.40647149 35.3042266,7.96969592 C36.2387232,7.53292034 37.27478,7.31453583 38.412428,7.31453583 C42.4551414,7.31453583 44.4764678,9.3714132 44.4764678,13.4852296 L44.4764678,24.4705882 Z M53.7357283,24.4705882 L50.1552023,24.4705882 L50.1552023,7.61926145 L53.7357283,7.61926145 L53.7357283,24.4705882 Z M49.9418944,3.15503112 C49.9418944,2.51510412 50.1171098,2.0224693 50.467546,1.67711187 C50.8179823,1.33175444 51.3182351,1.15907831 51.9683197,1.15907831 C52.5980892,1.15907831 53.0881846,1.33175444 53.4386208,1.67711187 C53.7890571,2.0224693 53.9642725,2.51510412 53.9642725,3.15503112 C53.9642725,3.76448541 53.7890571,4.24442346 53.4386208,4.59485968 C53.0881846,4.94529589 52.5980892,5.12051137 51.9683197,5.12051137 C51.3182351,5.12051137 50.8179823,4.94529589 50.467546,4.59485968 C50.1171098,4.24442346 49.9418944,3.76448541 49.9418944,3.15503112 Z M68.0077253,10.3313195 L63.8939294,10.3313195 L63.8939294,24.4705882 L60.2981671,24.4705882 L60.2981671,10.3313195 L57.525164,10.3313195 L57.525164,8.65532856 L60.2981671,7.55831633 L60.2981671,6.4613041 C60.2981671,4.47042009 60.7654084,2.99505497 61.699905,2.03516447 C62.6344015,1.07527397 64.0615189,0.595335915 65.9812999,0.595335915 C67.2408388,0.595335915 68.4800439,0.803563007 69.6989525,1.22002344 L68.7543031,3.93208145 C67.8705943,3.64766945 67.0275286,3.50546559 66.2250804,3.50546559 C65.4124747,3.50546559 64.820805,3.75686171 64.4500537,4.25966149 C64.0793023,4.76246128 63.8939294,5.51664965 63.8939294,6.52224922 L63.8939294,7.61926145 L68.0077253,7.61926145 L68.0077253,10.3313195 Z M69.0089215,7.61926145 L72.9094094,7.61926145 L76.3375727,17.1724096 C76.8556088,18.5335242 77.2009611,19.813359 77.3736398,21.0119524 L77.49553,21.0119524 C77.5869482,20.453286 77.7545456,19.7752783 77.9983273,18.9779089 C78.242109,18.1805396 79.5321012,14.3943616 81.8683427,7.61926145 L85.738358,7.61926145 L78.5315971,26.7103215 C77.2212704,30.2146837 75.0374253,31.9668385 71.9799963,31.9668385 C71.1877057,31.9668385 70.4157419,31.8805004 69.6640816,31.7078217 L69.6640816,28.8738734 C70.2024329,28.9957643 70.8169567,29.0567088 71.5076716,29.0567088 C73.2344587,29.0567088 74.4482703,28.056203 75.1491427,26.0551615 L75.7738303,24.4705882 L69.0089215,7.61926145 Z"></path>
-                    </g>
-                  </g>
-                </g>
-              </svg>
-            </a>
-            <!-- End Logo -->
-        <div class="collapse navbar-collapse align-items-center flex-sm-row g-pt-10 g-pt-5--lg g-mr-40--lg" id="navBar">
-          <ul class="navbar-nav text-uppercase g-pos-rel g-font-weight-600 ml-auto">
-
-            <!-- Home -->
-            <li class="nav-item  g-mx-10--lg g-mx-15--xl" data-animation-in="fadeIn" data-animation-out="fadeOut" data-max-width="60%" data-position="left">
-              <a id="mega-menu-home" class="nav-link g-py-7 g-px-0" href="{% url 'web:index' %}" aria-haspopup="true" aria-expanded="false">Home</a>
-            </li>
-            <!-- End Home -->
-
-            <!-- Pages -->
-            <li class="hs-has-sub-menu nav-item active g-mx-10--lg g-mx-15--xl" data-animation-in="fadeIn" data-animation-out="fadeOut">
-              <a id="nav-link-pages" class="nav-link g-py-7 g-px-0" href="{% url 'web:about' %}" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-pages">What We Do</a>
-
-              <ul class="hs-sub-menu list-unstyled u-shadow-v11 g-brd-top g-brd-primary g-brd-top-2 g-min-width-220 g-mt-18 g-mt-8--lg--scrolling" id="nav-submenu-pages" aria-labelledby="nav-link-pages">
-
-                <!-- pages - pricing -->
-                <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'web:about' %}">about</a>
+      <!-- Header -->
+      <header id="js-header" class="u-header">
+        <div class="u-header__section">
+          <!-- Topbar -->
+          <div class="g-bg-main">
+            <div class="container g-py-5">
+              <ul class="list-inline d-flex align-items-center g-mb-0">
+                <li class="list-inline-item d-none d-lg-inline-block">
+                  <a class="u-link-v5 g-brd-around g-brd-white-opacity-0_2 g-color-white-opacity-0_7 g-color-white--hover g-font-size-12 g-rounded-20 text-uppercase g-px-20 g-py-10" href="page-apply-1.html">Apply for Fall intake</a>
                 </li>
-                <!-- end pages - pricing -->
 
-                <!-- Pages - Pricing -->
-                <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'web:faq' %}">FAQ</a>
+                <!-- Language -->
+                <!-- Removed -->
+                <li class="list-inline-item g-pos-rel ml-lg-auto"></li>
+                <!-- End Language -->
+
+                <!-- Jump To -->
+                <li class="list-inline-item g-pos-rel">
+                  <a id="jump-to-dropdown-invoker" class="d-block d-lg-none u-link-v5 g-color-white-opacity-0_7 g-color-white--hover g-font-size-12 text-uppercase g-py-7" href="#"
+                     aria-controls="jump-to-dropdown"
+                     aria-haspopup="true"
+                     aria-expanded="false"
+                     data-dropdown-event="hover"
+                     data-dropdown-target="#jump-to-dropdown"
+                     data-dropdown-type="css-animation"
+                     data-dropdown-duration="0"
+                     data-dropdown-hide-on-scroll="true"
+                     data-dropdown-animation-in="fadeIn"
+                     data-dropdown-animation-out="fadeOut">
+                    Jump To
+                    <i class="g-ml-3 fa fa-angle-down"></i>
+                  </a>
+                  <ul id="jump-to-dropdown" class="list-unstyled u-shadow-v39 g-brd-around g-brd-4 g-brd-white g-bg-secondary g-pos-abs g-left-0 g-z-index-99 g-mt-13"
+                      aria-labelledby="jump-to-dropdown-invoker">
+                    <li class="dropdown-item g-brd-bottom g-brd-2 g-brd-white g-px-0 g-py-2">
+                      <a class="nav-link g-color-main g-color-primary--hover g-bg-secondary-dark-v2--hover g-font-size-default" href="page-apply-1.html">Apply Now</a>
+                    </li>
+                    <li class="dropdown-item g-brd-bottom g-brd-2 g-brd-white g-px-0 g-py-2">
+                      <a class="nav-link g-color-main g-color-primary--hover g-bg-secondary-dark-v2--hover g-font-size-default" href="page-campus-life-1.html">Campus Life</a>
+                    </li>
+                    <li class="dropdown-item g-brd-bottom g-brd-2 g-brd-white g-px-0 g-py-2">
+                      <a class="nav-link g-color-main g-color-primary--hover g-bg-secondary-dark-v2--hover g-font-size-default" href="page-research-1.html">Research</a>
+                    </li>
+                    <li class="dropdown-item g-brd-bottom g-brd-2 g-brd-white g-px-0 g-py-2">
+                      <a class="nav-link g-color-main g-color-primary--hover g-bg-secondary-dark-v2--hover g-font-size-default" href="page-help-1.html">Help</a>
+                    </li>
+                    <li class="dropdown-item g-brd-bottom g-brd-2 g-brd-white g-px-0 g-py-2">
+                      <a class="nav-link g-color-main g-color-primary--hover g-bg-secondary-dark-v2--hover g-font-size-default" href="">Contacts</a>
+                    </li>
+                    <li class="dropdown-item g-px-0 g-py-2">
+                      <a class="nav-link g-color-white g-bg-primary g-bg-primary-light-v1--hover g-font-size-default" href="{% url 'web:signin' %}">Sign in</a>
+                    </li>
+                  </ul>
                 </li>
-                <!-- End Pages - Pricing -->
+                <!-- End Jump To -->
 
-                <!-- pages - pricing -->
-                <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'web:blog' %}">Blog</a>
+                <!-- Links -->
+                <li class="list-inline-item d-none d-lg-inline-block">
+                  <a class="u-link-v5 g-color-white-opacity-0_7 g-color-white--hover g-font-size-12 text-uppercase g-px-10 g-py-15" href="page-campus-life-1.html">Campus Life</a>
                 </li>
-                <!-- end pages - pricing -->
-
-                <!-- Pages - Pricing -->
-                <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'web:contact' %}">Contact</a>
+                <li class="list-inline-item d-none d-lg-inline-block">
+                  <a class="u-link-v5 g-color-white-opacity-0_7 g-color-white--hover g-font-size-12 text-uppercase g-px-10 g-py-15" href="page-research-1.html">Research</a>
                 </li>
-                <!-- End Pages - Pricing -->
+                <li class="list-inline-item d-none d-lg-inline-block">
+                  <a class="u-link-v5 g-color-white-opacity-0_7 g-color-white--hover g-font-size-12 text-uppercase g-px-10 g-py-15" href="page-help-1.html">Help</a>
+                </li>
+                <li class="list-inline-item d-none d-lg-inline-block">
+                  <a class="u-link-v5 g-color-white-opacity-0_7 g-color-white--hover g-font-size-12 text-uppercase g-px-10 g-py-15" href="">Contacts</a>
+                </li>
+                <li class="list-inline-item d-none d-lg-inline-block">
+                  <a class="u-link-v5 u-shadow-v19 g-color-white--hover g-bg-white g-bg-primary--hover g-font-size-12 text-uppercase g-rounded-20 g-px-18 g-py-8 g-ml-10" href="{% url 'web:signin' %}">Sign in</a>
+                </li>
+                <!-- End Links -->
 
+                <!-- Search -->
+                <li class="list-inline-item g-ml-15--lg ml-auto">
+                  <form id="searchform-1" class="input-group u-shadow-v19 g-brd-primary--focus g-rounded-20">
+                    <input class="form-control g-brd-none g-bg-white g-font-size-12 text-uppercase g-rounded-left-20 g-pl-20 g-py-9" type="text" placeholder="Search here ...">
+                    <button class="btn input-group-addon d-flex align-items-center g-brd-none g-color-white g-bg-primary g-bg-primary-light-v1--hover g-font-size-13 g-rounded-right-20 g-transition-0_2" type="button">
+                      <i class="fa fa-search"></i>
+                    </button>
+                  </form>
+                </li>
+                <!-- End Search -->
               </ul>
-            </li>
-            <!-- End Pages -->
+            </div>
+          </div>
+          <!-- End Topbar -->
 
-            <!-- Blog -->
-            <li class="nav-item hs-has-sub-menu  g-mx-10--lg g-mx-15--xl" data-animation-in="fadeIn" data-animation-out="fadeOut">
-              <a id="nav-link--blog" class="nav-link g-py-7 g-px-0" href="{% url 'web:donate' %}" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu--blog">How You Can Help</a>
+          <div class="container">
+            <!-- Nav -->
+            <nav class="js-mega-menu navbar navbar-expand-lg g-px-0 g-py-5 g-py-0--lg">
+              <!-- Logo -->
+              <a class="navbar-brand g-max-width-170 g-max-width-200--lg" href="{% url 'web:index' %}">
+                <img class="img-fluid g-hidden-lg-down" src="{% static 'edu-assets/img/logo/logo.png' %}" alt="Logo">
+                <img class="img-fluid g-width-80 g-hidden-md-down g-hidden-xl-up" src="{% static 'edu-assets/img/logo/logo-mini.png' %}" alt="Logo">
+                <img class="img-fluid g-hidden-lg-up" src="{% static 'edu-assets/img/logo/logo.png' %}" alt="Logo">
+              </a>
+              <!-- End Logo -->
 
-              <ul class="hs-sub-menu list-unstyled u-shadow-v11 g-brd-top g-brd-primary g-brd-top-2 g-min-width-220 g-mt-18 g-mt-8--lg--scrolling" id="nav-submenu--blog" aria-labelledby="nav-link--blog">
-                <!-- Blog - Minimal -->
+              <!-- Responsive Toggle Button -->
+              <button class="navbar-toggler navbar-toggler-right btn g-line-height-1 g-brd-none g-pa-0" type="button"
+                      aria-label="Toggle navigation"
+                      aria-expanded="false"
+                      aria-controls="navBar"
+                      data-toggle="collapse"
+                      data-target="#navBar">
+                <span class="hamburger hamburger--slider g-px-0">
+                  <span class="hamburger-box">
+                    <span class="hamburger-inner"></span>
+                  </span>
+                </span>
+              </button>
+              <!-- End Responsive Toggle Button -->
 
-                <!-- Pages - Pricing -->
-                <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'web:donate' %}">Donate</a>
-                </li>
-              </ul>
-            </li>
-            <!-- End Blog -->
+              <!-- Navigation -->
+              <div id="navBar" class="collapse navbar-collapse">
+                <ul class="navbar-nav align-items-lg-center g-py-30 g-py-0--lg ml-auto">
+                  <!-- Pages - Mega Menu -->
+                  <li class="nav-item hs-has-mega-menu"
+                      data-animation-in="fadeIn"
+                      data-animation-out="fadeOut"
+                      data-position="left">
+                    <a id="mega-menu-label-1" class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-px-15--lg g-py-10 g-py-30--lg" href="#!"
+                       aria-haspopup="true"
+                       aria-expanded="false">
+                      Pages
+                      <i class="hs-icon hs-icon-arrow-bottom g-font-size-11 g-ml-7"></i>
+                    </a>
 
-            <!-- Members -->
-            <li class="nav-item hs-has-sub-menu  g-mx-10--lg g-mx-15--xl" data-animation-in="fadeIn" data-animation-out="fadeOut">
-              <a id="nav-link-demos" class="nav-link g-py-7 g-px-0" href="{% url 'web:signin' %}" aria-haspopup="true" aria-expanded="false" aria-controls="nav-submenu-demos">Members</a>
-              <ul class="hs-sub-menu list-unstyled u-shadow-v11 g-brd-top g-brd-primary g-brd-top-2 g-min-width-220 g-mt-18 g-mt-8--lg--scrolling" id="nav-submenu-demos" aria-labelledby="nav-link-demos">
-                <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'web:signin' %}">Signin</a>
-                </li>
-                <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'web:signup' %}">Signup</a>
-                </li>
-                <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'web:scrumboard' 'ielts' %}">Ielts Sprint</a>
-                </li>
-                <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'web:scrumboard' 'toefl' %}">Toefl Sprint</a>
-                </li>
-                <li class="dropdown-item ">
-                  <a class="nav-link" href="{% url 'web:scrumboard' 'postgrad' %}">Grad Application Sprint</a>
-                </li>
-              </ul>
-            </li>
-            <!-- End Members -->
+                    <!-- Mega Menu -->
+                    <div class="w-100 hs-mega-menu u-shadow-v39 g-brd-around g-brd-7 g-brd-white g-bg-secondary g-text-transform-none g-pa-30 g-pa-50--lg g-my-20 g-my-0--lg" aria-labelledby="mega-menu-label-1">
+                      <span class="d-block h1 g-brd-bottom g-brd-2 g-brd-main pb-2 mb-5">Pages</span>
 
-          </ul>
+                      <div class="row">
+                        <div class="col-sm-6 col-lg-3">
+                          <!-- Links -->
+                          <ul class="list-unstyled g-pr-30 mb-0">
+                            <li class="py-2">
+                              <a class="d-flex g-color-main g-color-primary--hover g-text-underline--none--hover g-py-5" href="page-programs-1.html">
+                                Programs
+                                <i class="g-color-primary g-font-size-15 g-pos-rel g-top-5 ml-auto material-icons">arrow_forward</i>
+                              </a>
+                            </li>
+                            <li class="py-2">
+                              <a class="d-flex g-color-main g-color-primary--hover g-text-underline--none--hover g-py-5" href="page-future-students-1.html">
+                                Future Students
+                                <i class="g-color-primary g-font-size-15 g-pos-rel g-top-5 ml-auto material-icons">arrow_forward</i>
+                              </a>
+                            </li>
+                            <li class="py-2">
+                              <a class="d-flex g-color-main g-color-primary--hover g-text-underline--none--hover g-py-5" href="page-current-students-1.html">
+                                Current Applicants 
+                                <i class="g-color-primary g-font-size-15 g-pos-rel g-top-5 ml-auto material-icons">arrow_forward</i>
+                              </a>
+                            </li>
+                          </ul>
+                          <!-- End Links -->
+                        </div>
+
+                        <div class="col-sm-6 col-lg-3">
+                          <!-- Links -->
+                          <ul class="list-unstyled g-pr-30 mb-0">
+                            <li class="py-2">
+                              <a class="d-flex g-color-main g-color-primary--hover g-text-underline--none--hover g-py-5" href="page-events-1.html">
+                                Events
+                                <i class="g-color-primary g-font-size-15 g-pos-rel g-top-5 ml-auto material-icons">arrow_forward</i>
+                              </a>
+                            </li>
+                            <li class="py-2">
+                              <a class="d-flex g-color-main g-color-primary--hover g-text-underline--none--hover g-py-5" href="page-alumni-1.html">
+                                Alumni
+                                <i class="g-color-primary g-font-size-15 g-pos-rel g-top-5 ml-auto material-icons">arrow_forward</i>
+                              </a>
+                            </li>
+                          </ul>
+                          <!-- End Links -->
+                        </div>
+
+                        <div class="col-sm-6 col-lg-3">
+                          <!-- Links -->
+                          <ul class="list-unstyled g-pr-30 mb-0">
+                            <li class="py-2">
+                              <a class="d-flex g-color-main g-color-primary--hover g-text-underline--none--hover g-py-5" href="page-campus-life-1.html">
+                                Campus Life
+                                <i class="g-color-primary g-font-size-15 g-pos-rel g-top-5 ml-auto material-icons">arrow_forward</i>
+                              </a>
+                            </li>
+                            <li class="py-2">
+                              <a class="d-flex g-color-main g-color-primary--hover g-text-underline--none--hover g-py-5" href="page-research-1.html">
+                                Research
+                                <i class="g-color-primary g-font-size-15 g-pos-rel g-top-5 ml-auto material-icons">arrow_forward</i>
+                              </a>
+                            </li>
+                            <li class="py-2">
+                              <a class="d-flex g-color-main g-color-primary--hover g-text-underline--none--hover g-py-5" href="page-apply-1.html">
+                                Apply
+                                <i class="g-color-primary g-font-size-15 g-pos-rel g-top-5 ml-auto material-icons">arrow_forward</i>
+                              </a>
+                            </li>
+                          </ul>
+                          <!-- End Links -->
+                        </div>
+
+                        <div class="col-sm-6 col-lg-3">
+                          <!-- Links -->
+                          <ul class="list-unstyled g-pr-30 mb-0">
+                            <li class="py-2">
+                              <a class="d-flex g-color-main g-color-primary--hover g-text-underline--none--hover g-py-5" href="">
+                                Contacts
+                                <i class="g-color-primary g-font-size-15 g-pos-rel g-top-5 ml-auto material-icons">arrow_forward</i>
+                              </a>
+                            </li>
+                            <li class="py-2">
+                              <a class="d-flex g-color-main g-color-primary--hover g-text-underline--none--hover g-py-5" href="page-help-1.html">
+                                Help
+                                <i class="g-color-primary g-font-size-15 g-pos-rel g-top-5 ml-auto material-icons">arrow_forward</i>
+                              </a>
+                            </li>
+                            <li class="py-2">
+                              <a class="d-flex g-color-main g-color-primary--hover g-text-underline--none--hover g-py-5" href="{% url 'web:signin' %}">
+                                Signin
+                                <i class="g-color-primary g-font-size-15 g-pos-rel g-top-5 ml-auto material-icons">arrow_forward</i>
+                              </a>
+                            </li>
+                            <li class="py-2">
+                              <a class="d-flex g-brd-top g-brd-primary g-color-main g-color-primary--hover g-text-underline--none--hover g-pt-15 g-pb-5" href="../../index.html">
+                                Main
+                                <i class="g-color-primary g-font-size-15 g-pos-rel g-top-5 ml-auto material-icons">arrow_forward</i>
+                              </a>
+                            </li>
+                          </ul>
+                          <!-- End Links -->
+                        </div>
+                      </div>
+                    </div>
+                    <!-- End Mega Menu -->
+                  </li>
+                  <!-- End Pages - Mega Menu -->
+
+                  <li class="nav-item">
+                    <a class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-px-15--lg g-py-10 g-py-30--lg" href="page-programs-1.html">
+                      Programs
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-px-15--lg g-py-10 g-py-30--lg" href="page-future-students-1.html">
+                      Future Students
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-px-15--lg g-py-10 g-py-30--lg" href="page-current-students-1.html">
+                      Current Students
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-px-15--lg g-py-10 g-py-30--lg" href="page-events-1.html">
+                      Events
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-pl-15--lg g-pr-0--lg g-py-10 g-py-30--lg" href="page-alumni-1.html">
+                      Alumni
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <!-- End Navigation -->
+            </nav>
+            <!-- End Nav -->
+          </div>
         </div>
-        <!-- End Navigation -->
-
-        <div class="d-inline-block g-hidden-md-down g-pos-rel g-valign-middle g-pl-30 g-pl-0--lg">
-          <a class="btn u-btn-outline-primary g-font-size-13 text-uppercase g-py-10 g-px-15" href="{% url 'web:donate' %}">Donate Now</a>
-        </div>
-      </div>
-    </nav>
-  </div>
-</header>
-<!-- End Header -->
+      </header>
+      <!-- End Header -->

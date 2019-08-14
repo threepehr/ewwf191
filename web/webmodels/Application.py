@@ -7,6 +7,13 @@ from django.utils.translation   import gettext_lazy as _
 from web.webmodels.University   import ProspectUniversity
 from django.core.validators     import MinValueValidator, MaxValueValidator
 
+class ApplicationStatus(models.Model):
+
+   name = models.CharField(max_length = 100, null = True, default = None)
+
+   def __str__(self):
+      return self.name
+
 class Application(models.Model):
 
    deadline  = models.DateField(verbose_name = 'Deadline (YYYY-MM-DD)', null = True, default = None)
@@ -28,11 +35,14 @@ class Application(models.Model):
    def get_sprint(self):
       return self.app_type.get_sprint((self.deadline))
 
+   def get_score(self):
+      return 0
+
    def get_status(self):
 
-      from dev.urls import DB_STATUS_TYPE_ACTIVE
-      from dev.urls import DB_STATUS_TYPE_QUEUED
-      from dev.urls import DB_STATUS_TYPE_EXPIRED
+      from web.urls import DB_STATUS_TYPE_ACTIVE
+      from web.urls import DB_STATUS_TYPE_QUEUED
+      from web.urls import DB_STATUS_TYPE_EXPIRED
 
       # Get applciation sprint first
       sprint  = self.get_sprint()

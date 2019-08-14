@@ -46,12 +46,14 @@
                     <td>{{ application.fee }}</td>
                     <td>{{ application.get_score }}</td>
                     <td>
-                      {% if application.get_status.name == 'ACTIVE' %}
+                      {% if application.get_status.name == 'active' %}
                       <span class="u-label u-label-warning g-color-white">{{ application.get_status }}</span>
-                      {% elif application.get_status.name == 'EXPIRED' %}
+                      {% elif application.get_status.name == 'expired' %}
                       <span class="u-label u-label-danger g-color-white">{{ application.get_status }}</span>
-                      {% elif application.get_status.name == 'PENDING' %}
+                      {% elif application.get_status.name == 'queued' %}
                       <span class="u-label u-label-info g-color-white">{{ application.get_status }}</span>
+                      {% else %}
+                      <span>{{ Unknown }}</span>
                       {% endif %}
                     </td>
                   </tr>

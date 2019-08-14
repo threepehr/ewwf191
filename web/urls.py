@@ -1,26 +1,26 @@
-from django.utils         import six
-from django.contrib       import admin
-from web.webmodels.Scrum  import Scrum 
-from django.views.generic import TemplateView
-from django.urls          import include, path, reverse_lazy
+from django.utils               import six
+from django.contrib             import admin
+from web.webmodels.Scrum        import Scrum 
+from django.views.generic       import TemplateView
+from django.urls                import include, path, reverse_lazy
 
-from web.webviews.dashboard    import dashboard
-from web.webviews.scrumboard   import scrumboard
-from django.contrib.auth.views import LogoutView
-from web.webmodels.Application import Application
+from web.webviews.index         import index
+from web.webviews.dashboard     import dashboard
+from web.webviews.scrumboard    import scrumboard
+from web.webmodels.Application  import Application
 
-from web.webmodels.ApplicationStatus import ApplicationStatus
-from django.contrib.auth.tokens      import PasswordResetTokenGenerator
+from django.contrib.auth.views  import PasswordResetView
+from django.contrib.auth.views  import PasswordChangeView
+from django.contrib.auth.views  import LoginView, LogoutView 
+from django.contrib.auth.views  import PasswordResetDoneView
+from django.contrib.auth.views  import PasswordChangeDoneView
+from django.contrib.auth.views  import PasswordResetConfirmView
+from django.contrib.auth.views  import PasswordResetCompleteView
 
-from django.contrib.auth.views import PasswordResetView
-from django.contrib.auth.views import PasswordChangeView
-from django.contrib.auth.views import PasswordResetDoneView
-from django.contrib.auth.views import PasswordChangeDoneView
-from django.contrib.auth.views import PasswordResetConfirmView
-from django.contrib.auth.views import PasswordResetCompleteView
+from web.webmodels.Application  import ApplicationStatus
+from django.contrib.auth.tokens import PasswordResetTokenGenerator
 
-from web.webviews.auth    import MyLoginView, MyLogoutView
-from web.webviews.auth    import pending, sign_up, activate, MyPasswordResetView
+from web.webviews.signup        import signup, activate
 
 app_name = 'web'
 
@@ -43,29 +43,26 @@ DB_STATUS_TYPE_POSTGRAD  = None
 
 urlpatterns = [
 
-   path('index/',                         TemplateView.as_view(template_name='index.html'),        name='index'),
-   path('organization/faq/',              TemplateView.as_view(template_name='faq.html'),          name='faq'),
-   path('what-we-do/about/',              TemplateView.as_view(template_name='about.html'),        name='about'),
-   path('organization/contanct/',         TemplateView.as_view(template_name='contact.html'),      name='contact'),
-   path('how-you-can-help/donate/',       TemplateView.as_view(template_name='donate.html'),       name='donate'),
-   path('how-you-can-help/get-involved/', TemplateView.as_view(template_name='get-involved.html'), name='get-involved'),
-   path('organization/blog/',             TemplateView.as_view(template_name='blog.html'),         name='blog'),
+   path('index/',                index,                                                   name='index'),
+   path('org/faq/',              TemplateView.as_view(template_name='faq.html'),          name='faq'),
+   path('org/about/',            TemplateView.as_view(template_name='about.html'),        name='about'),
+   path('org/donate/',           TemplateView.as_view(template_name='donate.html'),       name='donate'),
+   path('org/get-involved/',     TemplateView.as_view(template_name='get-involved.html'), name='get-involved'),
 
-   path('accounts/signup/', sign_up, name='signup'),
+   path('accounts/signup/', signup, name='signup'),
    path('accounts/dashboard/', dashboard, name='dashboard'),
    path('accounts/scrumboard/<str:scrum_type>/', scrumboard, name='scrumboard'),
 
-   path('accounts/activation/pending/<str:epoch>/', pending,  name='pending'),
    path('accounts/activate/<uidb64>/<token>/', activate, name='activate'),
 
-   path('accounts/signout/', MyLogoutView.as_view(), name='signout'),
-   path('accounts/signin/',  MyLoginView.as_view(template_name='accounts/signin.html', redirect_field_name = 'dashboard'),  name='signin'),
+   path('accounts/signout/', LogoutView.as_view(), name='signout'),
+   path('accounts/signin/',  LoginView.as_view(template_name='accounts/signin.html', redirect_field_name = 'dashboard'),  name='signin'),
 
    path('accounts/password_change/',         PasswordChangeView.as_view(template_name='accounts/password_change_form.html', 
                                                 success_url=reverse_lazy('web:password_change_done')),                                   name='password_change'),
    path('accounts/password_change/done/',    PasswordChangeDoneView.as_view(template_name='accounts/password_change_done.html'),         name='password_change_done'),
    path('accounts/password_reset/done/',     PasswordResetDoneView.as_view(template_name='accounts/password_reset_done.html'),           name='password_reset_done'),
-   path('accounts/password_reset/',          MyPasswordResetView.as_view(template_name='accounts/password_reset_form.html',
+   path('accounts/password_reset/',          PasswordResetView.as_view(template_name='accounts/password_reset_form.html',
                                                 email_template_name='accounts/password_reset_email.html',
                                                 success_url=reverse_lazy('web:password_reset_done')),                                    name='password_reset'),
    path('accounts/reset/<uidb64>/<token>/',  PasswordResetConfirmView.as_view(template_name='accounts/password_reset_confirm.html',
@@ -74,8 +71,8 @@ urlpatterns = [
 
 ]
 
-handler404 = 'web.views.handler404'
-handler500 = 'web.views.handler500'
+handler404 = 'web.views.index.handler404'
+handler500 = 'web.views.index.handler500'
 
 class TokenGenerator(PasswordResetTokenGenerator):
    def _make_hash_value(self, user, timestamp):
@@ -85,8 +82,8 @@ class TokenGenerator(PasswordResetTokenGenerator):
 
 def dev_init():
 
-   from web.webmodels.Scrum              import Scrum 
-   from web.webmodels.ApplicationStatus  import ApplicationStatus
+   from web.webmodels.Scrum        import Scrum 
+   from web.webmodels.Application  import ApplicationStatus
 
    global token_generator 
 
