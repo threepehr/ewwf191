@@ -8,7 +8,6 @@ from django.contrib.auth.views          import LoginView
 from django.contrib.auth.views          import LogoutView
 from django.contrib.auth.views          import PasswordResetView
 
-from django.utils.http                  import urlsafe_base64_encode
 from django.utils.http                  import urlsafe_base64_decode
 
 def signup(request):
@@ -23,7 +22,7 @@ def signup(request):
          raw_password = form.cleaned_data.get('password1')
 
          user = authenticate(username=username, password=raw_password)
-         user.send_activation_email() 
+         user.send_activation_email(request) 
          login(request, user)
          return redirect('/web/accounts/dashboard/') 
 
@@ -44,7 +43,7 @@ def activate(request, uidb64, token):
    except(TypeError, ValueError, OverflowError, User.DoesNotExist):
       user = None 
 
-   if user is not None and token_generator.check_token(user, token):
+   if user is not None and user.is_verified == False and token_generator.check_token(user, token):
       user.activate()
       return render(request, 'accounts/activation_done.html')
 

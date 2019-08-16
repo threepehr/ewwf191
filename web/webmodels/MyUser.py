@@ -1,11 +1,15 @@
-from django.db                    import models
-from django.dispatch              import receiver
-from web.webmodels.University     import PresentUniversity
-from django.contrib.auth.models   import BaseUserManager, AbstractBaseUser
-from django.core.validators       import MinValueValidator, MaxValueValidator
-from django.utils.translation     import gettext_lazy as _
-from django.shortcuts             import render
-from django.template.loader       import render_to_string
+from django.db                      import models
+from django.shortcuts               import render
+from django.dispatch                import receiver
+from django.core.mail               import EmailMessage
+from django.template.loader         import render_to_string
+from django.contrib.sites.shortcuts import get_current_site
+from web.webmodels.University       import PresentUniversity
+from django.utils.translation       import gettext_lazy as _
+from django.utils.http              import urlsafe_base64_encode
+from django.utils.encoding          import force_bytes, force_text
+from django.contrib.auth.models     import BaseUserManager, AbstractBaseUser
+from django.core.validators         import MinValueValidator, MaxValueValidator
 
 class Country(models.Model):
 
@@ -112,10 +116,13 @@ class MyUser(AbstractBaseUser):
       self.save()
 
    def update_timestamp(self):
+      import time
       self.last_email_timestampt = int(time.time())
       self.save()
 
-   def send_activation_email(self):
+   def send_activation_email(self, request):
+      
+      from web.urls import token_generator
 
       subject = 'Education Without Walls - Activate your account'
       body = render_to_string('accounts/activation_email.html', {
@@ -125,7 +132,7 @@ class MyUser(AbstractBaseUser):
          'uid'   : urlsafe_base64_encode(force_bytes(self.pk)).decode(),
          }
       )
-      email = EmailMessage(subject, body, to)
+      email = EmailMessage(subject=subject, body=body, to=[str(self.email),])
       email.send()
 
       self.update_timestamp()
