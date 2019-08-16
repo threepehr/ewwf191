@@ -4,6 +4,8 @@ from web.webmodels.University     import PresentUniversity
 from django.contrib.auth.models   import BaseUserManager, AbstractBaseUser
 from django.core.validators       import MinValueValidator, MaxValueValidator
 from django.utils.translation     import gettext_lazy as _
+from django.shortcuts             import render
+from django.template.loader       import render_to_string
 
 class Country(models.Model):
 
@@ -116,7 +118,7 @@ class MyUser(AbstractBaseUser):
    def send_activation_email(self):
 
       subject = 'Education Without Walls - Activate your account'
-      body = render_to_string('accounts/account_activation_email.html', {
+      body = render_to_string('accounts/activation_email.html', {
          'user'  : self,
          'domain': get_current_site(request).domain,
          'token' : token_generator.make_token(self),

@@ -17,9 +17,9 @@
               <i class="icon-education-166 u-line-icon-pro"></i>
             </div>
           </span>
-          <span style="color:red">{{ form.username.errors | striptags | linebreaks }}</span>
           {% render_field form.username class="form-control g-brd-secondary-light-v2 g-bg-secondary g-bg-secondary-dark-v1--focus g-rounded-left-0 g-px-20 g-py-12" %} 
         </div>
+        <span style="color:red">{{ form.username.errors | striptags | linebreaks }}</span>
       </div>
       <div class="g-mb-20">
         <label class="g-color-text-light-v1 g-font-weight-500">Password</label>
@@ -29,9 +29,9 @@
               <i class="icon-finance-135 u-line-icon-pro"></i>
             </div>
           </span>
-          <span style="color:red">{{ form.password.errors | striptags | linebreaks }}</span>
           {% render_field form.password class="form-control g-brd-secondary-light-v2 g-bg-secondary g-bg-secondary-dark-v1--focus g-rounded-left-0 g-px-20 g-py-12" %} 
         </div>
+        <span style="color:red">{{ form.password.errors | striptags | linebreaks }}</span>
       </div>
       <div class="d-flex justify-content-between align-items-center">
         <a class="g-color-text-light-v1 g-font-size-default" id="forgot-password-link" href="{% url 'web:password_reset' %}">Forgot Password?</a>

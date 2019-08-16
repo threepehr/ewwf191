@@ -46,5 +46,6 @@ def activate(request, uidb64, token):
 
    if user is not None and token_generator.check_token(user, token):
       user.activate()
+      return render(request, 'accounts/activation_done.html')
 
-   return redirect('/web/accounts/dashboard/') 
+   return render(request, 'accounts/activation_invalid.html')
