@@ -20,31 +20,31 @@ def dashboard(request):
    user = request.user
       
    update_profile_form  = UserChangeForm(instance = user) 
-   new_test_form        = LanguageTestCreationForm()
-   new_application_form = ApplicationCreationForm() 
+   new_application_form = ApplicationCreationForm(user = user) 
+   new_test_form        = LanguageTestCreationForm(user = user)
 
    if request.method == 'POST':
 
       if ('profile' in request.POST):
          print('request.POST:', request.POST)
-         update_profile_form  = UserChangeForm(request.POST, instance = user)
+         update_profile_form  = UserChangeForm(data = request.POST, instance = user)
          if update_profile_form.is_valid():
             update_profile_form.save()
             update_profile_form = UserChangeForm(instance = user) 
 
       elif ('add_test' in request.POST): 
          print('request.POST:', request.POST)
-         new_test_form = LanguageTestCreationForm(data = request.POST) 
+         new_test_form = LanguageTestCreationForm(user = user, data = request.POST) 
          if new_test_form.is_valid():
-            new_test_form.save(applicant = user)
-            new_test_form = LanguageTestCreationForm()
+            new_test_form.save()
+            new_test_form = LanguageTestCreationForm(user = user)
 
       elif ('add_application' in request.POST): 
          print('request.POST:', request.POST)
-         new_application_form = ApplicationCreationForm(data = request.POST) 
+         new_application_form = ApplicationCreationForm(user = user, data = request.POST) 
          if new_application_form.is_valid():
-            new_application_form.save(applicant = user)
-            new_application_form = ApplicationCreationForm() 
+            new_application_form.save()
+            new_application_form = ApplicationCreationForm(user = user) 
 
       elif ('delete_test' in request.POST and len(request.POST) == 2):
          print('request.POST:', request.POST)

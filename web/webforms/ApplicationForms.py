@@ -7,6 +7,12 @@ from web.webmodels.Language       import LanguageTestResult
 
 class ApplicationCreationForm(forms.ModelForm):
 
+   def __init__(self, user, *args, **kwargs):
+
+      self.user = user
+
+      super(ApplicationCreationForm, self).__init__(*args, **kwargs)
+
    class Meta:
 
       model = Application 
@@ -19,26 +25,25 @@ class ApplicationCreationForm(forms.ModelForm):
 
    def clean(self):
 
-      from web.urls import DB_APP_TYPE_POSTGRAD
-
+      from web.urls import DB_APP_TYPE_POSTGRAD 
       cleaned_data = super(ApplicationCreationForm, self).clean()
-      
+
       # No more than one active application of one type is allowed
       # if Application.objects.filter(applicant = self.applicant).filter(app_type = self.cleaned_data['app_type']).exists(): 
       #   raise ValidationError(_('You cannot have more than one active application of the same type.'), code = 'Active Application Out Of Range') 
 
       # Postgrad applications are not allowed without a test result
       if self.cleaned_data['app_type'] == DB_APP_TYPE_POSTGRAD and not \
-         LanguageTestResult.objects.filter(applicant = self.applicant).exists(): 
-         raise ValidationError(_('You cannot submit POSTGRAD applications if you do not provide any language test results.'), code = 'No Language Test Result') 
+         LanguageTestResult.objects.filter(applicant = self.user).exists(): 
+         raise ValidationError(_('You can not submit POSTGRAD applications if you do not provide any language test results.'), code = 'No Language Test Result') 
       
       return cleaned_data 
 
-   def save(self, applicant, commit=True):
+   def save(self, commit=True):
 
       application = super(ApplicationCreationForm, self).save(commit=False)
 
-      application.applicant  = applicant 
+      application.applicant  = self.user
       application.created_at = date.today()
       application.fee        = self.cleaned_data['fee'] 
       application.app_type   = self.cleaned_data['app_type'] 

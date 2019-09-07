@@ -52,17 +52,6 @@ class Scrum(models.Model):
    def get_sprint_day(self, sprint_id):
       return (date.today() - self.get_sprint_start_date(sprint_id)).days
       
-   def get_current_sprint_info(self):
-      
-      info = {} 
-
-      info['id']  = self.get_current_sprint_id()
-      info['day'] = self.get_current_sprint_day()
-      info['end_date'] = self.get_current_sprint_end_date()
-      info['start_date'] = self.get_current_sprint_start_date()
-
-      return info
-
    def get_sprint_info(self, sprint_id):
 
       info = {}
@@ -73,6 +62,10 @@ class Scrum(models.Model):
       info['start_date'] = self.get_sprint_start_date(sprint_id)
 
       return info
+
+   def get_current_sprint_info(self):
+      
+      return self.get_sprint_info(self.get_current_sprint_id())
 
    def __str__(self):
       return self.name
