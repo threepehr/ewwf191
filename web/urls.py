@@ -5,7 +5,6 @@ from django.views.generic       import TemplateView
 from django.urls                import include, path, reverse_lazy
 
 from web.webviews.index         import index
-from web.webviews.dashboard     import dashboard
 from web.webviews.scrumboard    import scrumboard
 from web.webmodels.Application  import Application
 
@@ -16,6 +15,7 @@ from django.contrib.auth.views  import PasswordResetDoneView
 from django.contrib.auth.views  import PasswordChangeDoneView
 from django.contrib.auth.views  import PasswordResetConfirmView
 from django.contrib.auth.views  import PasswordResetCompleteView
+from web.webviews.dashboard     import activation_resend_view, dashboard
 
 from web.webmodels.Application  import ApplicationStatus
 from django.contrib.auth.tokens import PasswordResetTokenGenerator
@@ -68,11 +68,12 @@ urlpatterns = [
    path('accounts/reset/<uidb64>/<token>/',  PasswordResetConfirmView.as_view(template_name='accounts/password_reset_confirm.html',
                                                 success_url=reverse_lazy('web:password_reset_complete')),                                name='password_reset_confirm'),
    path('accounts/reset/done/',              PasswordResetCompleteView.as_view(template_name='accounts/password_reset_complete.html'),   name='password_reset_complete'),
+   path('accounts/resend/done/',             activation_resend_view,                                                                     name='activation_resend_view'),
 
 ]
 
-handler404 = 'web.views.index.handler404'
-handler500 = 'web.views.index.handler500'
+# handler404 = 'web.views.index.handler404'
+# handler500 = 'web.views.index.handler500'
 
 class TokenGenerator(PasswordResetTokenGenerator):
    def _make_hash_value(self, user, timestamp):

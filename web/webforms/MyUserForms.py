@@ -50,8 +50,3 @@ class UserChangeForm(forms.ModelForm):
          user.save()
       return user
 
-class UserActivationResendForm(forms.Form):
-
-   email = forms.EmailField(label=_("Email"), max_length=254)
-
-

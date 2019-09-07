@@ -18,6 +18,7 @@ def dashboard(request):
 
    # Initialize user specific data
    user = request.user
+   user_is_verified = user.is_verified
       
    update_profile_form  = UserChangeForm(instance = user) 
    new_application_form = ApplicationCreationForm(user = user) 
@@ -63,6 +64,8 @@ def dashboard(request):
 
    return render(request, 'accounts/dashboard.html', {
 
+         'user_is_verified'          : user_is_verified,
+
          'grad_scrum'                : DB_SCRUM_TYPE_POSTGRAD,
          'ielts_scrum'               : DB_SCRUM_TYPE_IELTS,
          'toefl_scrum'               : DB_SCRUM_TYPE_TOEFL,
@@ -77,7 +80,11 @@ def dashboard(request):
       }
    )
 
-   # Acting as get request
-   form = UserActivationResendForm()
-   return render(request, 'accounts/account_activation_pending.html', { 'form' : form }) 
+# dashboard page
+@login_required 
+def activation_resend_view(request):
+
+   user = request.user
+   user.send_activation_email(request) 
+   return render(request, 'accounts/resend_activation_done.html',) 
 
