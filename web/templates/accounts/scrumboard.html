@@ -26,6 +26,7 @@
                 <thead>
                   <tr>
                     <th>App. Id</th>
+                    <th>App. Type</th>
                     <th>Created at</th>
                     <th>Deadline</th>
                     <th>University</th>
@@ -39,6 +40,7 @@
                   {% for application in data.1 %}       
                   <tr>
                     <td>{{ application.id }}</td>
+                    <td>{{ application.app_type.name }}</td>
                     <td>{{ application.created_at }}</td>
                     <td>{{ application.deadline }}</td>
                     <td>{{ application.university }}</td>
