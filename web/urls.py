@@ -49,10 +49,9 @@ urlpatterns = [
    path('org/donate/',           TemplateView.as_view(template_name='donate.html'),       name='donate'),
    path('org/get-involved/',     TemplateView.as_view(template_name='get-involved.html'), name='get-involved'),
 
-   path('accounts/signup/', signup, name='signup'),
-   path('accounts/dashboard/', dashboard, name='dashboard'),
-   path('accounts/scrumboard/<str:scrum_type>/', scrumboard, name='scrumboard'),
-
+   path('accounts/signup/',                    signup, name='signup'),
+   path('accounts/dashboard/',                 dashboard, name='dashboard'),
+   path('accounts/scrumboard/',                scrumboard, name='scrumboard'),
    path('accounts/activate/<uidb64>/<token>/', activate, name='activate'),
 
    path('accounts/signout/', LogoutView.as_view(), name='signout'),

@@ -15,9 +15,9 @@
           <span class="d-block g-color-gray-dark-v4 g-font-weight-700 g-font-size-12 text-uppercase mb-2"><i>As of {{ today }}</i></span>
           {% for data in meta %}
           {% if forloop.counter0 == 0 %}
-          <h2 class="h6 g-color-black mb-3"><i>Sprint {{ data.0.id }} started on {{ data.0.start_date }} and ends at {{ data.0.end_date }}</i></h2>
+          <h2 class="h6 g-color-black mb-3"><i>Sprint {{ data.0.id }} [{{ data.0.name }}] started on {{ data.0.start_date }} and ends at {{ data.0.end_date }}</i></h2>
           {% else %}
-          <h2 class="h6 g-color-black mb-3"><i>Sprint {{ data.0.id }} starts on {{ data.0.start_date }} and ends at {{ data.0.end_date }}</i></h2>
+          <h2 class="h6 g-color-black mb-3"><i>Sprint {{ data.0.id }} [{{ data.0.name }}] starts on {{ data.0.start_date }} and ends at {{ data.0.end_date }}</i></h2>
           {% endif %}
           <div class="shortcode-html">
             <!-- Table Striped Rows -->

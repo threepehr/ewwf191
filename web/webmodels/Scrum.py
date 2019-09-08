@@ -56,9 +56,10 @@ class Scrum(models.Model):
 
       info = {}
 
-      info['id']  = sprint_id 
-      info['day'] = self.get_sprint_day(sprint_id)
-      info['end_date'] = self.get_sprint_end_date(sprint_id)
+      info['name']       = self.name
+      info['id']         = sprint_id 
+      info['day']        = self.get_sprint_day(sprint_id)
+      info['end_date']   = self.get_sprint_end_date(sprint_id)
       info['start_date'] = self.get_sprint_start_date(sprint_id)
 
       return info
