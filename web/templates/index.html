@@ -171,92 +171,34 @@
 
           <!-- More Events List -->
           <ul class="list-unstyled g-mb-60">
+            {% for sprint in sprints %}
             <!-- Events Item -->
             <li class="u-block-hover u-shadow-v37--hover g-bg-secondary-dark-v1 g-bg-white--hover rounded g-px-50 g-py-30 mb-4">
               <div class="row align-items-lg-center">
                 <div class="col-md-3 col-lg-2 g-mb-30 g-mb-0--lg">
                   <div class="d-flex align-items-center mb-3">
-                    <span class="g-color-primary g-font-weight-500 g-font-size-50 g-line-height-1 mr-3">12</span>
+                    <span class="g-color-primary g-font-weight-500 g-font-size-50 g-line-height-1 mr-3">{{ sprint.1 }}</span>
                     <div class="g-color-text-light-v1 text-center g-line-height-1_4">
-                      <span class="d-block">Nov.</span>
-                      <span class="d-block">2017</span>
+                      <span class="d-block">{{ sprint.2 }}</span>
+                      <span class="d-block">{{ sprint.3 }}</span>
                     </div>
                   </div>
-                  <span class="d-block g-color-text-light-v1">6.00pm - 7.15pm</span>
                 </div>
                 <div class="col-md-9 col-lg-8 g-mb-30 g-mb-0--lg">
-                  <h3 class="h5 g-font-primary g-font-weight-500 mb-1">Health Sciences New Faculty Breakfast &amp; Resource Showcase</h3>
-                  <p>Professor Allan Pack, University of Pennsylvania</p>
+                  <h3 class="h5 g-font-primary g-font-weight-500 mb-1">{{ sprint.0 | title }} Sprint #{{ sprint.4 }} is now open</h3>
                   <a class="d-inline-block u-link-v5 g-color-text-light-v1 g-color-primary--hover" href="#">
                     <i class="align-middle g-color-primary mr-2 icon-real-estate-027 u-line-icon-pro"></i>
-                    Unify Perkins Lecture Hall
+                    Read more about {{ sprint.0 | title }} sprints
                   </a>
                 </div>
                 <div class="col-lg-2">
-                  <a class="btn btn-block g-brd-2 g-brd-main-opacity-0_1 g-brd-primary--hover g-color-primary g-color-white--hover g-bg-primary--hover g-rounded-30 g-py-10" href="#">Register now</a>
+                  <a class="btn btn-block g-brd-2 g-brd-main-opacity-0_1 g-brd-primary--hover g-color-primary g-color-white--hover g-bg-primary--hover g-rounded-30 g-py-10" href="{% url 'web:signup' %}">Register now</a>
                 </div>
               </div>
-              <a class="u-link-v2" href="#"></a>
+              <a class="u-link-v2" href="{% url 'web:signup' %}"></a>
             </li>
             <!-- End Events Item -->
-
-            <!-- Events Item -->
-            <li class="u-block-hover u-shadow-v37--hover g-bg-secondary-dark-v2 g-bg-white--hover rounded g-px-50 g-pa-30 mb-4">
-              <div class="row align-items-lg-center">
-                <div class="col-md-3 col-lg-2 g-mb-30 g-mb-0--lg">
-                  <div class="d-flex align-items-center mb-3">
-                    <span class="g-color-primary g-font-weight-500 g-font-size-50 g-line-height-1 mr-3">05</span>
-                    <div class="g-color-text-light-v1 text-center g-line-height-1_4">
-                      <span class="d-block">Dec.</span>
-                      <span class="d-block">2017</span>
-                    </div>
-                  </div>
-                  <span class="d-block g-color-text-light-v1">6.00pm - 7.15pm</span>
-                </div>
-                <div class="col-md-9 col-lg-8 g-mb-30 g-mb-0--lg">
-                  <h3 class="h5 g-font-primary g-font-weight-500 mb-1">Build Your Weekly Schedule Drop-in Event</h3>
-                  <p>Toward a just and sustainable food system</p>
-                  <a class="d-inline-block u-link-v5 g-color-text-light-v1 g-color-primary--hover" href="#">
-                    <i class="align-middle g-color-primary mr-2 icon-real-estate-027 u-line-icon-pro"></i>
-                    Unify Business School
-                  </a>
-                </div>
-                <div class="col-lg-2">
-                  <a class="btn btn-block g-brd-2 g-brd-main-opacity-0_1 g-brd-primary--hover g-color-primary g-color-white--hover g-bg-primary--hover g-rounded-30 g-py-10" href="#">Register now</a>
-                </div>
-              </div>
-              <a class="u-link-v2" href="#"></a>
-            </li>
-            <!-- End Events Item -->
-
-            <!-- Events Item -->
-            <li class="u-block-hover u-shadow-v37--hover g-bg-secondary-dark-v1 g-bg-white--hover rounded g-px-50 g-pa-30 mb-4">
-              <div class="row align-items-lg-center">
-                <div class="col-md-3 col-lg-2 g-mb-30 g-mb-0--lg">
-                  <div class="d-flex align-items-center mb-3">
-                    <span class="g-color-primary g-font-weight-500 g-font-size-50 g-line-height-1 mr-3">23</span>
-                    <div class="g-color-text-light-v1 text-center g-line-height-1_4">
-                      <span class="d-block">Dec.</span>
-                      <span class="d-block">2017</span>
-                    </div>
-                  </div>
-                  <span class="d-block g-color-text-light-v1">6.00pm - 7.15pm</span>
-                </div>
-                <div class="col-md-9 col-lg-8 g-mb-30 g-mb-0--lg">
-                  <h3 class="h5 g-font-primary g-font-weight-500 mb-1">Soulful Singing</h3>
-                  <p>Professor Allan Pack, University of Pennsylvania</p>
-                  <a class="d-inline-block u-link-v5 g-color-text-light-v1 g-color-primary--hover" href="#">
-                    <i class="align-middle g-color-primary mr-2 icon-real-estate-027 u-line-icon-pro"></i>
-                    Unify Perkins Lecture Hall
-                  </a>
-                </div>
-                <div class="col-lg-2">
-                  <a class="btn btn-block g-brd-2 g-brd-main-opacity-0_1 g-brd-primary--hover g-color-primary g-color-white--hover g-bg-primary--hover g-rounded-30 g-py-10" href="#">Register now</a>
-                </div>
-              </div>
-              <a class="u-link-v2" href="#"></a>
-            </li>
-            <!-- End Events Item -->
+            {% endfor %}
           </ul>
           <!-- End More Events List -->
         </div>
