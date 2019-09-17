@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+<main>
+
+  {% include 'accounts/breadcrumbs.html' with title='Contributions' %}
+
+  <section>
+    <div class="container g-py-100">
+      <div class="row justify-content-center">
+        <div class="col-sm-12">
+          <span class="d-block g-color-gray-dark-v4 g-font-weight-700 g-font-size-12 text-uppercase mb-2"><i>As of {{ today }}</i></span>
+          <h2 class="h6 g-color-black mb-3"><i>Education Without Walls account balance is {{ account_balance }}{{ account_currency }}</i></h2>
+          <div class="shortcode-html">
+            <!-- Table Striped Rows -->
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Trans. Id</th>
+                    <th>Trans. Date</th>
+                    <th>Trans. Amount</th>
+                    <th>Trans. Fee</th>
+                    <th>Trans. Status</th>
+                    <th>Ending Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for transaction in transactions %}       
+                  <tr>
+                    <td>{{ transaction.id }}</td>
+                    <td>{{ transaction.date }}</td>
+                    <td>{{ transaction.amount }}</td>
+                    <td>{{ transaction.fee }}</td>
+                    <td>{{ transaction.status }}</td>
+                    <td>{{ transaction.ending_balance }}{{ transaction.currency }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            <!-- End Table Striped Rows -->
+          </div>
+          <br/><br/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
