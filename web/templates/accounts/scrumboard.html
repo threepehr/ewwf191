@@ -1,15 +1,36 @@
 {% extends 'base.html' %}
+{% load static %} 
+{% load widget_tweaks %} 
+{% block content %} 
+<main> 
 
-{% load static %}
-{% load widget_tweaks %}
+  <!-- Section --> 
+  <section class="container g-pt-100"> 
+    <div class="row"> 
+      <div class="col-lg-6 g-mb-60"> 
+        <div class="mb-4">
+          <h2 class="h3 text-uppercase mb-3">Watch our intro video</h2>
+          <div class="g-width-60 g-height-1 g-bg-black"></div>
+        </div>
+        <div class="mb-5">
+          <p>I am an ambitious workaholic, but apart from that, pretty simple person. Whether it's branding, print, UI + UX I've got you covered. I strive to figure out the right solutions for your look to stand out amongst the rest.</p>
+          <p>As creatives, it's important that I strive to do work outside of obligation. This lets us stay ahead of the curve for our clients and internal projects.</p>
+        </div>
+        <a class="btn btn-xl u-btn-outline-black g-font-size-default mr-2" href="#">Explore more</a>
+        <a class="btn btn-xl u-btn-primary g-font-size-default" href="#">Purchase Now</a>
+      </div>
 
-{% block content %}
-<main>
-
-  {% include 'accounts/breadcrumbs.html' with title='Scrum Board' %}
+      <div class="col-lg-6 g-mb-60">
+        <div class="embed-responsive embed-responsive-16by9">
+          <iframe src="//player.vimeo.com/video/78451097?title=0&amp;byline=0&amp;portrait=0&amp;badge=0" width="530" height="300" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Section -->
 
   <section>
-    <div class="container g-py-100">
+    <div class="container">
       <div class="row justify-content-center">
         <div class="col-sm-12">
           <span class="d-block g-color-gray-dark-v4 g-font-weight-700 g-font-size-12 text-uppercase mb-2"><i>As of {{ today }}</i></span>

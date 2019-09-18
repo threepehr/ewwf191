@@ -34,23 +34,18 @@
               <div id="navBar" class="collapse navbar-collapse">
                 <ul class="navbar-nav align-items-lg-center g-py-30 g-py-0--lg ml-auto">
                   <li class="nav-item">
-                    <a class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-px-15--lg g-py-10 g-py-30--lg" href="page-future-students-1.html">
-                      How to Apply
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-px-15--lg g-py-10 g-py-30--lg" href="page-future-students-1.html">
-                      How to Contribute 
+                    <a class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-px-15--lg g-py-10 g-py-30--lg" href="{% url 'web:index' %}">
+                      Home 
                     </a>
                   </li>
                   <li class="nav-item">
                     <a class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-px-15--lg g-py-10 g-py-30--lg" href="{% url 'web:scrumboard' %}">
-                      Current Applications 
+                      How to Apply
                     </a>
                   </li>
                   <li class="nav-item">
                     <a class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-px-15--lg g-py-10 g-py-30--lg" href="{% url 'web:contributions_view' %}">
-                      Contributions 
+                      How to Contribute
                     </a>
                   </li>
                   <li class="nav-item">
@@ -59,7 +54,7 @@
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-pl-15--lg g-pr-0--lg g-py-10 g-py-30--lg" href="">
+                    <a class="nav-link g-color-primary--hover g-font-size-15 g-font-size-17--xl g-pl-15--lg g-pr-0--lg g-py-10 g-py-30--lg" href="{% url 'web:contact_view' %}">
                       About Us
                     </a>
                   </li>

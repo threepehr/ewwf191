@@ -8,6 +8,7 @@ from web.webmodels.Application  import Application, ApplicationStatus
 
 from web.webviews.index         import index
 from web.webviews.scrumboard    import scrumboard
+from web.webviews.contact       import contact_view
 from web.webviews.signup        import signup, activate
 from web.webviews.contributions import contributions_view
 from web.webviews.dashboard     import activation_resend_view, dashboard
@@ -44,11 +45,8 @@ DB_STATUS_TYPE_POSTGRAD  = None
 
 urlpatterns = [
 
-   path('index/',                index,                                                   name='index'),
-   path('org/faq/',              TemplateView.as_view(template_name='faq.html'),          name='faq'),
-   path('org/about/',            TemplateView.as_view(template_name='about.html'),        name='about'),
-   path('org/donate/',           TemplateView.as_view(template_name='donate.html'),       name='donate'),
-   path('org/get-involved/',     TemplateView.as_view(template_name='get-involved.html'), name='get-involved'),
+   path('index/',                index,             name='index'),
+   path('contact/',              contact_view,      name='contact_view'),
 
    path('accounts/signup/',                    signup, name='signup'),
    path('accounts/dashboard/',                 dashboard, name='dashboard'),

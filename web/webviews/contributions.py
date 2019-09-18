@@ -46,13 +46,13 @@ def contributions_view(request):
     transactions = [] 
     transaction_details = response['transaction_details']
     transaction_details.reverse() 
-    print('transaction_details:', transaction_details)
 
     for item in transaction_details: 
 
     	transaction                = Transaction()
     	transaction.id             = item['transaction_info']['transaction_id']
     	transaction.date           = item['transaction_info']['transaction_initiation_date']
+    	transaction.date           = transaction.date.replace('T', ', ').replace('+0000', '')
     	transaction.amount         = item['transaction_info']['transaction_amount']['value']
     	transaction.status         = STATUS[item['transaction_info']['transaction_status']]
     	transaction.currency       = item['transaction_info']['transaction_amount']['currency_code']
