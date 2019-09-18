@@ -7,9 +7,9 @@ from web.webmodels.Scrum        import Scrum
 from web.webmodels.Application  import Application, ApplicationStatus
 
 from web.webviews.index         import index
-from web.webviews.scrumboard    import scrumboard
 from web.webviews.contact       import contact_view
 from web.webviews.signup        import signup, activate
+from web.webviews.applications  import applications_view
 from web.webviews.contributions import contributions_view
 from web.webviews.dashboard     import activation_resend_view, dashboard
 
@@ -45,12 +45,9 @@ DB_STATUS_TYPE_POSTGRAD  = None
 
 urlpatterns = [
 
-   path('index/',                index,             name='index'),
-   path('contact/',              contact_view,      name='contact_view'),
 
    path('accounts/signup/',                    signup, name='signup'),
    path('accounts/dashboard/',                 dashboard, name='dashboard'),
-   path('accounts/scrumboard/',                scrumboard, name='scrumboard'),
    path('accounts/activate/<uidb64>/<token>/', activate, name='activate'),
 
    path('accounts/signout/', LogoutView.as_view(), name='signout'),
@@ -67,7 +64,11 @@ urlpatterns = [
                                                 success_url=reverse_lazy('web:password_reset_complete')),                                name='password_reset_confirm'),
    path('accounts/reset/done/',              PasswordResetCompleteView.as_view(template_name='accounts/password_reset_complete.html'),   name='password_reset_complete'),
    path('accounts/resend/done/',             activation_resend_view,                                                                     name='activation_resend_view'),
-   path('accounts/contributions/',           contributions_view,                                                                         name='contributions_view'),
+
+   path('index/',                  index,               name='index'),
+   path('contact/',                contact_view,        name='contact_view'),
+   path('accounts/applications/',  applications_view,   name='applications_view'),
+   path('accounts/contributions/', contributions_view,  name='contributions_view'),
 
 ]
 

@@ -5,7 +5,7 @@ from web.webmodels.Application           import Application
 from django.http                         import HttpResponse
 from django.shortcuts                    import render, redirect
 
-def scrumboard(request): 
+def applications_view(request): 
 
    from web.urls import DB_SCRUM_TYPES
    from web.urls import DB_APP_TYPES 
