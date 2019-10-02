@@ -18,16 +18,26 @@ STATUS = {
 
 class Transaction():
 
-	def __init__(self):
+    def __init__(self):
 
-		self.id             = None
-		self.fee            = None
-		self.date           = None
-		self.amount         = None
-		self.status         = None
-		self.currency       = None
-		self.ending_balance = None
+        self.id             = None
+        self.fee            = None
+        self.date           = None
+        self.amount         = None
+        self.status         = None
+        self.currency       = None
+        self.ending_balance = None
 
+    def get_hidden_id(self):
+
+        l = len(self.id)
+        if l < 8:
+            return 'Hidden'
+
+        val = '************' 
+        val += self.id[l-4:]
+
+        return val
 
 def contributions_view(request): 
 
@@ -60,7 +70,6 @@ def contributions_view(request):
 
     	if 'fee_amount' in item['transaction_info']:
     	   transaction.fee = item['transaction_info']['fee_amount']['value']
-
     	transactions.append(transaction)
 
     account_balance  = transaction_details[0]['transaction_info']['ending_balance']['value']

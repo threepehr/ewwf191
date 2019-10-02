@@ -11,21 +11,84 @@
     <div class="row">
       <div class="col-lg-6 g-mb-60">
         <div class="mb-4">
-          <h2 class="h3 text-uppercase mb-3">How to contribute</h2>
+          <h2 class="h3 text-uppercase mb-3">We make your contributions transparent</h2>
           <div class="g-width-60 g-height-1 g-bg-black"></div>
         </div>
         <div class="mb-5">
           <p>I am an ambitious workaholic, but apart from that, pretty simple person. Whether it's branding, print, UI + UX I've got you covered. I strive to figure out the right solutions for your look to stand out amongst the rest.</p>
           <p>As creatives, it's important that I strive to do work outside of obligation. This lets us stay ahead of the curve for our clients and internal projects.</p>
         </div>
-        <a class="btn btn-xl u-btn-outline-black g-font-size-default mr-2" href="#">Explore more</a>
         <a class="btn btn-xl u-btn-primary g-font-size-default" href="#">Contribute Now</a>
+      </div>
+      <div class="col-lg-6 g-mb-60">
+        <img src="{% static 'edu-assets/img/ewwf/all-hands-raised.jpg' %}" width="530" height="300"> 
+      </div>
+    </div>
+  </section>
+  <!-- End Section -->
+
+  <section>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-sm-12">
+          <span class="d-block g-color-gray-dark-v4 g-font-weight-700 g-font-size-12 text-uppercase mb-2"><i>As of {{ today }}</i></span>
+          <h2 class="h6 g-color-black mb-3"><i>Education Without Walls account balance is {{ account_balance }} {{ account_currency }}.</i></h2>
+          <h2 class="h6 g-color-black mb-3"><i>List of all contributions in the last 31 days.</i></h2>
+          <div class="shortcode-html">
+            <!-- Table Striped Rows -->
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Trans. Id</th>
+                    <th>Trans. Date</th>
+                    <th>Trans. Amount</th>
+                    <th>Trans. Fee</th>
+                    <th>Trans. Status</th>
+                    <th>Ending Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for transaction in transactions %}       
+                  <tr>
+                    <td>{{ transaction.get_hidden_id }}</td>
+                    <td>{{ transaction.date }}</td>
+                    <td>{{ transaction.amount }}</td>
+                    <td>{{ transaction.fee }}</td>
+                    <td>{{ transaction.status }}</td>
+                    <td>{{ transaction.ending_balance }} {{ transaction.currency }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            <!-- End Table Striped Rows -->
+          </div>
+          <br/><br/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section -->
+  <section class="container g-pt-100">
+    <div class="row">
+      <div class="col-lg-6 g-mb-60">
+        <div class="mb-4">
+          <h2 class="h3 text-uppercase mb-3">How to contribute</h2>
+          <div class="g-width-60 g-height-1 g-bg-black"></div>
+        </div>
+        <div class="mb-5">
+          <p>I am an ambitious workaholic, but apart from that, pretty simple person. Whether it's branding, print, UI + UX I've got you covered. I strive to figure out the right solutions for your look to stand out amongst the rest.</p>
+          <p>As creatives, it's important that I strive to do work outside of obligation. This lets us stay ahead of the curve for our clients and internal projects.</p>
+          <p>As creatives, it's important that I strive to do work outside of obligation. This lets us stay ahead of the curve for our clients and internal projects.</p>
+        </div>
+        <a class="btn btn-xl u-btn-outline-black g-font-size-default mr-2" href="#">Explore more</a>
+        <a class="btn btn-xl u-btn-primary g-font-size-default" href="{% url 'web:contact_view' %}">Contribute Now</a>
       </div>
 
       <div class="col-lg-6 g-mb-60">
-        <div class="embed-responsive embed-responsive-16by9">
-          <iframe src="//player.vimeo.com/video/78451097?title=0&amp;byline=0&amp;portrait=0&amp;badge=0" width="530" height="300" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
-        </div>
+        <img src="{% static 'edu-assets/img/ewwf/all-hands-raised.jpg' %}" width="530" height="300"> 
       </div>
     </div>
   </section>
@@ -73,12 +136,9 @@
           <!-- Notice - Article -->
           <div class="js-slide g-mx-4 g-mb-8">
             <div class="u-info-v11-1 g-bg-white text-center rounded g-px-40 g-py-50">
-              <div class="g-width-150 g-height-150 mx-auto mb-4">
-                <img class="img-fluid u-info-v11-1-img" src="{% static 'edu-assets/img/logo/ielts_logo.jpg' %}" alt="Image Description">
-              </div>
               <div class="mb-5">
-                <h3 class="mb-3">Semester 2 Student Services and Amenities Fee (SSAF)</h3>
-                <p>Your Semester 2 SSAF statement is now available. Log in to Unify Student to access your statement...</p>
+                <h3 class="mb-3">$32</h3>
+                <p>$32 will cover one-tenth of the registration fee required for an IELTS.</p>
               </div>
               <a class="btn g-brd-secondary-light-v2 g-brd-primary--hover g-color-text-light-v1 g-color-white--hover g-bg-primary--hover g-font-size-15 g-rounded-30 g-px-25 g-py-10" href="#">Contribute Now</a>
             </div>
@@ -88,12 +148,9 @@
           <!-- Notice - Article -->
           <div class="js-slide g-mx-4 g-mb-8">
             <div class="u-info-v11-1 g-bg-white text-center rounded g-px-40 g-py-50">
-              <div class="g-width-150 g-height-150 mx-auto mb-4">
-                <img class="img-fluid u-info-v11-1-img" src="{% static 'edu-assets/img/logo/toefl_logo.jpg' %}" alt="Image Description">
-              </div>
               <div class="mb-5">
-                <h3 class="mb-3">Semester 2 Student Services and Amenities Fee (SSAF)</h3>
-                <p>Your Semester 2 SSAF statement is now available. Log in to Unify Student to access your statement...</p>
+                <h3 class="mb-3">$64</h3>
+                <p>$64 will cover one-fifth of the registration fee required for an IELTS.</p>
               </div>
               <a class="btn g-brd-secondary-light-v2 g-brd-primary--hover g-color-text-light-v1 g-color-white--hover g-bg-primary--hover g-font-size-15 g-rounded-30 g-px-25 g-py-10" href="#">Contribute Now</a>
             </div>
@@ -103,12 +160,9 @@
           <!-- Notice - Article -->
           <div class="js-slide g-mx-4 g-mb-8">
             <div class="u-info-v11-1 g-bg-white text-center rounded g-px-40 g-py-50">
-              <div class="g-width-150 g-height-150 mx-auto mb-4">
-                <img class="img-fluid u-info-v11-1-img rounded-circle" src="assets/img-temp/150x150/img5.jpg" alt="Image Description">
-              </div>
               <div class="mb-5">
-                <h3 class="mb-3">New undergraduate curriculum</h3>
-                <p>The University's reimagined Sydney Undergraduate Experience will launch in 2018. If you're a current first-year student, you may be eligibl...</p>
+                <h3 class="mb-3">$105</h3>
+                <p>$105 will cover one-third of the registration fee required for an IELTS.</p>
               </div>
               <a class="btn g-brd-secondary-light-v2 g-brd-primary--hover g-color-text-light-v1 g-color-white--hover g-bg-primary--hover g-font-size-15 g-rounded-30 g-px-25 g-py-10" href="#">Contribute Now</a>
             </div>
@@ -118,12 +172,9 @@
           <!-- Notice - Article -->
           <div class="js-slide g-mx-4 g-mb-8">
             <div class="u-info-v11-1 g-bg-white text-center rounded g-px-40 g-py-50">
-              <div class="g-width-150 g-height-150 mx-auto mb-4">
-                <img class="img-fluid u-info-v11-1-img rounded-circle" src="assets/img-temp/150x150/img3.jpg" alt="Image Description">
-              </div>
               <div class="mb-5">
-                <h3 class="mb-3">Unify Uni Alert is now live</h3>
-                <p>A new emergency alert system is now live across our campuses allowing us to send you vital safety information directly to your mobile in the e...</p>
+                <h3 class="mb-3">$160</h3>
+                <p>$160 will cover half of the registration fee required for an IELTS.</p>
               </div>
               <a class="btn g-brd-secondary-light-v2 g-brd-primary--hover g-color-text-light-v1 g-color-white--hover g-bg-primary--hover g-font-size-15 g-rounded-30 g-px-25 g-py-10" href="#">Contribute Now</a>
             </div>
@@ -133,13 +184,9 @@
           <!-- Notice - Article -->
           <div class="js-slide g-mx-4 g-mb-8">
             <div class="u-info-v11-1 g-bg-white text-center rounded g-px-40 g-py-50">
-              <div class="g-width-150 g-height-150 mx-auto mb-4">
-                <img class="img-fluid u-info-v11-1-img rounded-circle" src="assets/img-temp/150x150/img4.jpg" alt="Image Description">
-              </div>
               <div class="mb-5">
-                <h3 class="mb-3">Semester 2 exam timetables</h3>
-                <p>Your Semester 2 exam timetable is now available.</p>
-                <p>Seat numbers are no longer displayed on the timetable. Your seat number will...</p>
+                <h3 class="mb-3">$320</h3>
+                <p>$320 will cover the registration fee required for an IELTS.</p>
               </div>
               <a class="btn g-brd-secondary-light-v2 g-brd-primary--hover g-color-text-light-v1 g-color-white--hover g-bg-primary--hover g-font-size-15 g-rounded-30 g-px-25 g-py-10" href="#">Contribute Now</a>
             </div>
@@ -149,12 +196,8 @@
           <!-- Notice - Article -->
           <div class="js-slide g-mx-4 g-mb-8">
             <div class="u-info-v11-1 g-bg-white text-center rounded g-px-40 g-py-50">
-              <div class="g-width-150 g-height-150 mx-auto mb-4">
-                <img class="img-fluid u-info-v11-1-img rounded-circle" src="assets/img-temp/150x150/img2.jpg" alt="Image Description">
-              </div>
               <div class="mb-5">
-                <h3 class="mb-3">University Health Service</h3>
-                <p>The University Health Service medical centre on Level 3, Wentworth Building, will close for renovations from Saturday 2 December...</p>
+                <h3 class="mb-3">Other</h3>
               </div>
               <a class="btn g-brd-secondary-light-v2 g-brd-primary--hover g-color-text-light-v1 g-color-white--hover g-bg-primary--hover g-font-size-15 g-rounded-30 g-px-25 g-py-10" href="#">Contribute Now</a>
             </div>
@@ -167,49 +210,6 @@
     <!-- End Notice -->
   </section>
   
-  <section>
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-sm-12">
-          <span class="d-block g-color-gray-dark-v4 g-font-weight-700 g-font-size-12 text-uppercase mb-2"><i>As of {{ today }}</i></span>
-          <h2 class="h6 g-color-black mb-3"><i>Education Without Walls account balance is {{ account_balance }} {{ account_currency }}.</i></h2>
-          <h2 class="h6 g-color-black mb-3"><i>List of all contributions in the last 31 days.</i></h2>
-          <div class="shortcode-html">
-            <!-- Table Striped Rows -->
-            <div class="table-responsive">
-              <table class="table table-striped">
-                <thead>
-                  <tr>
-                    <th>Trans. Id</th>
-                    <th>Trans. Date</th>
-                    <th>Trans. Amount</th>
-                    <th>Trans. Fee</th>
-                    <th>Trans. Status</th>
-                    <th>Ending Balance</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {% for transaction in transactions %}       
-                  <tr>
-                    <td>{{ transaction.id }}</td>
-                    <td>{{ transaction.date }}</td>
-                    <td>{{ transaction.amount }}</td>
-                    <td>{{ transaction.fee }}</td>
-                    <td>{{ transaction.status }}</td>
-                    <td>{{ transaction.ending_balance }} {{ transaction.currency }}</td>
-                  </tr>
-                  {% endfor %}
-                </tbody>
-              </table>
-            </div>
-            <!-- End Table Striped Rows -->
-          </div>
-          <br/><br/>
-        </div>
-      </div>
-    </div>
-  </section>
-
 
 </main>
 {% endblock %}
