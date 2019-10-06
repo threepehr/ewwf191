@@ -121,7 +121,7 @@ class MyUser(AbstractBaseUser):
       self.save()
 
    def send_activation_email(self, request):
-      
+
       from web.urls import token_generator
 
       subject = 'Education Without Walls - Activate your account'
@@ -129,7 +129,7 @@ class MyUser(AbstractBaseUser):
          'user'  : self,
          'domain': get_current_site(request).domain,
          'token' : token_generator.make_token(self),
-         'uid'   : urlsafe_base64_encode(force_bytes(self.pk)),
+         'uid'   : urlsafe_base64_encode(force_bytes(self.pk)).decode(),
          }
       )
       email = EmailMessage(subject=subject, body=body, to=[str(self.email),])
