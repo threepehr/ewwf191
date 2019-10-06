@@ -20,7 +20,6 @@ def signup(request):
          form.save()
          username = form.cleaned_data.get('email')
          raw_password = form.cleaned_data.get('password1')
-
          user = authenticate(username=username, password=raw_password)
          user.send_activation_email(request) 
          login(request, user)
@@ -40,11 +39,12 @@ def activate(request, uidb64, token):
    try:
       uid = urlsafe_base64_decode(uidb64).decode()
       user = MyUser.objects.get(pk=uid)
-   except(TypeError, ValueError, OverflowError, User.DoesNotExist):
+   except(TypeError, ValueError, OverflowError):
       user = None 
 
-   if user is not None and user.is_verified == False and token_generator.check_token(user, token):
+   if user is not None and user.is_verified is False and token_generator.check_token(user, token):
       user.activate()
       return render(request, 'accounts/activation_done.html')
 
    return render(request, 'accounts/activation_invalid.html')
+
