@@ -72,8 +72,12 @@ def contributions_view(request):
     	   transaction.fee = item['transaction_info']['fee_amount']['value']
     	transactions.append(transaction)
 
-    account_balance  = transaction_details[0]['transaction_info']['ending_balance']['value']
-    account_currency = transaction_details[0]['transaction_info']['ending_balance']['currency_code']
+    if transaction_details:
+        account_balance  = transaction_details[0]['transaction_info']['ending_balance']['value']
+        account_currency = transaction_details[0]['transaction_info']['ending_balance']['currency_code']
+    else:
+        account_balance  = 'Not available'
+        account_currency = ''
 
     today = datetime.date.today()
     return render(request, 'accounts/contributions.html', 
