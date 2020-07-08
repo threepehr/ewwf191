@@ -15,78 +15,11 @@
           <div class="g-width-60 g-height-1 g-bg-black"></div>
         </div>
         <div class="mb-5">
-          <p>It is a reasonable expactation for donors to know how nonprofits use their generous financial contributions and it boosts donors confidence.</p>
+          <p>It is a reasonable expactation for donors to know how EWWF use their generous financial contributions and it boosts donors confidence.</p>
         </div>
-        <a class="btn btn-xl u-btn-primary g-font-size-default" href="#">Contribute Now</a>
       </div>
       <div class="col-lg-6 g-mb-60">
-        <img src="{% static 'edu-assets/img/ewwf/all-hands-raised.jpg' %}" width="530" height="300"> 
-      </div>
-    </div>
-  </section>
-  <!-- End Section -->
-
-  <section>
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-sm-12">
-          <span class="d-block g-color-gray-dark-v4 g-font-weight-700 g-font-size-12 text-uppercase mb-2"><i>As of {{ today }}</i></span>
-          <h2 class="h6 g-color-black mb-3"><i>Education Without Walls account balance is {{ account_balance }} {{ account_currency }}.</i></h2>
-          <h2 class="h6 g-color-black mb-3"><i>List of all contributions in the last 31 days.</i></h2>
-          <div class="shortcode-html">
-            <!-- Table Striped Rows -->
-            <div class="table-responsive">
-              <table class="table table-striped">
-                <thead>
-                  <tr>
-                    <th>Trans. Id</th>
-                    <th>Trans. Date</th>
-                    <th>Trans. Amount</th>
-                    <th>Trans. Fee</th>
-                    <th>Trans. Status</th>
-                    <th>Ending Balance</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {% for transaction in transactions %}       
-                  <tr>
-                    <td>{{ transaction.get_hidden_id }}</td>
-                    <td>{{ transaction.date }}</td>
-                    <td>{{ transaction.amount }}</td>
-                    <td>{{ transaction.fee }}</td>
-                    <td>{{ transaction.status }}</td>
-                    <td>{{ transaction.ending_balance }} {{ transaction.currency }}</td>
-                  </tr>
-                  {% endfor %}
-                </tbody>
-              </table>
-            </div>
-            <!-- End Table Striped Rows -->
-          </div>
-          <br/><br/>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section -->
-  <section class="container g-pt-100">
-    <div class="row">
-      <div class="col-lg-6 g-mb-60">
-        <div class="mb-4">
-          <h2 class="h3 text-uppercase mb-3">How to contribute</h2>
-          <div class="g-width-60 g-height-1 g-bg-black"></div>
-        </div>
-        <div class="mb-5">
-          <p>I am an ambitious workaholic, but apart from that, pretty simple person. Whether it's branding, print, UI + UX I've got you covered. I strive to figure out the right solutions for your look to stand out amongst the rest.</p>
-          <p>As creatives, it's important that I strive to do work outside of obligation. This lets us stay ahead of the curve for our clients and internal projects.</p>
-          <p>As creatives, it's important that I strive to do work outside of obligation. This lets us stay ahead of the curve for our clients and internal projects.</p>
-        </div>
-        <a class="btn btn-xl u-btn-primary g-font-size-default" href="{% url 'web:contact_view' %}">Explore more</a>
-      </div>
-
-      <div class="col-lg-6 g-mb-60">
-        <img src="{% static 'edu-assets/img/ewwf/all-hands-raised.jpg' %}" width="530" height="300"> 
+        <img src="{% static 'edu-assets/img/ewwf/all-hands-raised.jpg' %}" width="430" height="250"> 
       </div>
     </div>
   </section>
@@ -97,8 +30,7 @@
     <div class="container">
       <!-- Heading -->
       <div class="g-max-width-645 text-center mx-auto g-mb-60">
-        <h2 class="h1 mb-3">Want to be part of the project?</h2>
-        <p>Get the latest notices and newsworthy updates on the latest Unify announcements.</p>
+        <h2 class="h1 mb-3">Want to contribute now?</h2>
       </div>
       <!-- End Heading -->
     </div>
@@ -180,60 +112,74 @@
               </form>
             </div>
           </div>
-          <!-- End Notice - Article -->
-
-          <!-- Notice - Article -->
+          <!-- End Notice - Article -->   
+                    <!-- Notice - Article -->
           <div class="js-slide g-mx-4 g-mb-8">
             <div class="u-info-v11-1 g-bg-white text-center rounded g-px-40 g-py-50">
               <div class="mb-5">
-                <h3 class="mb-3">$160</h3>
-                <p>$160 will cover half of the registration fee required for an IELTS.</p>
+                <h3 class="mb-3">$105</h3>
+                <p>$105 will cover one-third of the registration fee required for an IELTS.</p>
               </div>
               <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
                 <input type="hidden" name="cmd" value="_s-xclick" />
-                <input type="hidden" name="hosted_button_id" value="UKSFJX7Y2GXXQ" />
+                <input type="hidden" name="hosted_button_id" value="R86KHZ5ZK52XW" />
                 <button type="input" class="btn g-brd-secondary-light-v2 g-brd-primary--hover g-color-text-light-v1 g-color-white--hover g-bg-primary--hover g-font-size-15 g-rounded-30 g-px-25 g-py-10">Contribute Now</button>
               </form>
             </div>
           </div>
-          <!-- End Notice - Article -->
-
-          <!-- Notice - Article -->
-          <div class="js-slide g-mx-4 g-mb-8">
-            <div class="u-info-v11-1 g-bg-white text-center rounded g-px-40 g-py-50">
-              <div class="mb-5">
-                <h3 class="mb-3">$320</h3>
-                <p>$320 will cover the registration fee required for an IELTS.</p>
-              </div>
-              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                <input type="hidden" name="cmd" value="_s-xclick" />
-                <input type="hidden" name="hosted_button_id" value="J7YTSPGAVDP2C" />
-                <button type="input" class="btn g-brd-secondary-light-v2 g-brd-primary--hover g-color-text-light-v1 g-color-white--hover g-bg-primary--hover g-font-size-15 g-rounded-30 g-px-25 g-py-10">Contribute Now</button>
-              </form>
-            </div>
-          </div>
-          <!-- End Notice - Article -->
-
-          <!-- Notice - Article -->
-          <div class="js-slide g-mx-4 g-mb-8">
-            <div class="u-info-v11-1 g-bg-white text-center rounded g-px-40 g-py-50">
-              <div class="mb-5">
-                <h3 class="mb-3">Other</h3>
-              </div>
-              <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                <input type="hidden" name="cmd" value="_s-xclick" />
-                <input type="hidden" name="hosted_button_id" value="XAKRRYVTPFVB8" />
-                <button type="input" class="btn g-brd-secondary-light-v2 g-brd-primary--hover g-color-text-light-v1 g-color-white--hover g-bg-primary--hover g-font-size-15 g-rounded-30 g-px-25 g-py-10">Contribute Now</button>
-              </form>
-            </div>
-          </div>
-          <!-- End Notice - Article -->
+          <!-- End Notice - Article -->   
         </div>
         <!-- End Notice Carousel -->
       </div>
     </div>
     <!-- End Notice -->
   </section>
+
+<section>
+    <div class="container">
+                <h2 class="h3 text-uppercase mb-3">We make your contributions transparent</h2>
+
+      <div class="row justify-content-center">
+        <div class="col-sm-12">
+          <span class="d-block g-color-gray-dark-v4 g-font-weight-700 g-font-size-12 text-uppercase mb-2"><i>As of {{ today }}</i></span>
+          <h2 class="h6 g-color-black mb-3"><i>Education Without Walls account balance is {{ account_balance }} {{ account_currency }}.</i></h2>
+          <h2 class="h6 g-color-black mb-3"><i>List of all contributions in the last 31 days.</i></h2>
+          <div class="shortcode-html">
+            <!-- Table Striped Rows -->
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Trans. Id</th>
+                    <th>Trans. Date</th>
+                    <th>Trans. Amount</th>
+                    <th>Trans. Fee</th>
+                    <th>Trans. Status</th>
+                    <th>Ending Balance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for transaction in transactions %}       
+                  <tr>
+                    <td>{{ transaction.get_hidden_id }}</td>
+                    <td>{{ transaction.date }}</td>
+                    <td>{{ transaction.amount }}</td>
+                    <td>{{ transaction.fee }}</td>
+                    <td>{{ transaction.status }}</td>
+                    <td>{{ transaction.ending_balance }} {{ transaction.currency }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            <!-- End Table Striped Rows -->
+          </div>
+          <br/><br/>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
   
 
 </main>
