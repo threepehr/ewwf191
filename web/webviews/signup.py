@@ -30,7 +30,11 @@ def signup(request):
       # Treat everything else as GET request
       form = UserCreationForm()
 
-   return render(request, 'accounts/signup.html', {'form': form})
+   return render(request, 'accounts/signup.html', 
+      {'form': form,
+       'page': 'signup',
+      }
+   )
 
 def activate(request, uidb64, token):
 

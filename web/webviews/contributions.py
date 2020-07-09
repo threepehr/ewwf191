@@ -86,5 +86,6 @@ def contributions_view(request):
           'transactions'    : transactions,
           'account_balance' : account_balance,
           'account_currency': account_currency,
+          'page'            : 'contributions',
        }
     )

@@ -6,4 +6,6 @@ from django.shortcuts                    import render, redirect
 
 def about_view(request): 
 
-   return render(request, 'about.html', {})
+   return render(request, 'about.html', 
+      {'page' : 'about',}
+      )

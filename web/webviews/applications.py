@@ -37,5 +37,6 @@ def applications_view(request):
    return render(request, 'accounts/scrumboard.html', {
          'meta'                      : meta,
          'today'                     : today,
+         'page'                      : 'applications',
       }
    )
