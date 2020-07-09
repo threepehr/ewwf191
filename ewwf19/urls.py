@@ -13,10 +13,19 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
-from django.urls import include, path
+from django.urls                   import include, path
+from web.sitemaps                  import StaticViewSitemap
+from django.contrib                import admin
+from django.contrib.sitemaps       import GenericSitemap
+from django.contrib.sitemaps.views import sitemap
+
+
+static_info = {
+   'static': StaticViewSitemap,
+}
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('web/', include('web.urls')),
+    path('sitemap-statics.xml', sitemap, {'sitemaps': static_info}, name='django.contrib.sitemaps.views.sitemap'),
 ]

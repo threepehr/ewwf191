@@ -4,6 +4,6 @@ from datetime                            import date
 from django.http                         import HttpResponse
 from django.shortcuts                    import render, redirect
 
-def contact_view(request): 
+def about_view(request): 
 
-   return render(request, 'contact.html', {})
+   return render(request, 'about.html', {})

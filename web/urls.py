@@ -8,7 +8,7 @@ from web.webmodels.Scrum        import Scrum
 from web.webmodels.Application  import Application, ApplicationStatus
 
 from web.webviews.index         import index
-from web.webviews.contact       import contact_view
+from web.webviews.about         import about_view
 from web.webviews.signup        import signup, activate
 from web.webviews.applications  import applications_view
 from web.webviews.contributions import contributions_view
@@ -67,9 +67,9 @@ urlpatterns = [
    path('accounts/resend/done/',             activation_resend_view,                                                                     name='activation_resend_view'),
 
    path('index/',                  index,               name='index'),
-   path('contact/',                contact_view,        name='contact_view'),
-   path('accounts/applications/',  applications_view,   name='applications_view'),
-   path('accounts/contributions/', contributions_view,  name='contributions_view'),
+   path('about/',                  about_view,          name='about'),
+   path('accounts/applications/',  applications_view,   name='applications'),
+   path('accounts/contributions/', contributions_view,  name='contributions'),
 
 ]
 
