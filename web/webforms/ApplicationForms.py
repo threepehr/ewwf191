@@ -28,9 +28,13 @@ class ApplicationCreationForm(forms.ModelForm):
       from web.urls import DB_APP_TYPE_POSTGRAD 
       cleaned_data = super(ApplicationCreationForm, self).clean()
 
+      # User needs to verify its account first
+      if self.user.is_verified != True: 
+         raise ValidationError(_('You need to verify your account to be able to submit an application.'), code = 'Applicant not verified') 
+
       # No more than one active application of one type is allowed
-      # if Application.objects.filter(applicant = self.applicant).filter(app_type = self.cleaned_data['app_type']).exists(): 
-      #   raise ValidationError(_('You cannot have more than one active application of the same type.'), code = 'Active Application Out Of Range') 
+      if Application.objects.filter(applicant = self.user).filter(app_type = self.cleaned_data['app_type']).exists(): 
+         raise ValidationError(_('You cannot have more than one active application of the same type.'), code = 'Active Application Out Of Range') 
 
       # Postgrad applications are not allowed without a test result
       if self.cleaned_data['app_type'] == DB_APP_TYPE_POSTGRAD and not \
