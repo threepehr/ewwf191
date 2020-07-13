@@ -40,6 +40,13 @@ class ApplicationCreationForm(forms.ModelForm):
       if self.cleaned_data['app_type'] == DB_APP_TYPE_POSTGRAD and not \
          LanguageTestResult.objects.filter(applicant = self.user).exists(): 
          raise ValidationError(_('You can not submit POSTGRAD applications if you do not provide any language test results.'), code = 'No Language Test Result') 
+
+      current_sprint_id     = cleaned_data['app_type'].get_current_sprint_id()
+      application_sprint_id = cleaned_data['app_type'].get_sprint(cleaned_data['deadline']) 
+
+      if application_sprint_id <= current_sprint_id + 1:
+         start_date = cleaned_data['app_type'].get_sprint_start_date(current_sprint_id+2) 
+         raise ValidationError(_('Your application deadline must be beyond %s (i.e., First day of sprint #%d).' % (start_date, current_sprint_id + 2)), code = 'Application deadline out of range') 
       
       return cleaned_data 
 
