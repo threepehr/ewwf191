@@ -87,121 +87,7 @@
             </div>
             <!-- End Table Striped Rows -->
           </div>
-          <br/><br/>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container g-py-5">
-      <div class="row justify-content-center">
-        <div class="col-sm-12">
-          <h2 class="h6 g-color-black mb-3"><i>My Tests</i></h2>
-          <div class="shortcode-html">
-            <!-- Table Striped Rows -->
-            <div class="table-responsive">
-              <table class="table table-striped">
-                <thead>
-                  <tr>
-                    <th>Type</th>
-                    <th>Date</th>
-                    <th>Listening Score</th>
-                    <th>Reading Score</th>
-                    <th>Writing Score</th>
-                    <th>Speaking Score</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {% for test in tests %}       
-                  <tr>
-                    <td>{{ test.test_type }}</td>
-                    <td>{{ test.test_date }}</td>
-                    <td>{{ test.listening }}</td>
-                    <td>{{ test.reading }}</td>
-                    <td>{{ test.writing }}</td>
-                    <td>{{ test.speaking }}</td>
-                    <td>
-                      <form method="post">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-sm btn-danger" name="delete_test" value="{{ test.id }}"><i class="fa fa-trash-o"></i> Delete</i></button>
-                      </form>
-                    </td>
-                  </tr>
-                  {% endfor %}
-                </tbody>
-              </table>
-            </div>
-            <!-- End Table Striped Rows -->
-          </div>
           <br/>
-          <h2 class="h6 g-color-black mb-3"><i>Add More Tests</i></h2>
-          <div class="shortcode-html">
-            <!-- Table Striped Rows -->
-            <div class="table-responsive">
-              <table class="table table-striped">
-                <thead>
-                  <tr>
-                    <th>Type</th>
-                    <th>Date</th>
-                    <th>Listening Score</th>
-                    <th>Reading Score</th>
-                    <th>Writing Score</th>
-                    <th>Speaking Score</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <form method="post">
-                  <tr>
-                    {{ new_test_form.non_field_errors }}
-                    {% csrf_token %}
-                    <td>
-                    {% render_field new_test_form.test_type class="form-control form-control-lg" placeholder=new_test_form.test_type.label %}
-                    {% for error in new_test_form.test_type.errors %}
-                    <span class="help-block">{{ error }}</span>
-                    {% endfor %}
-                    </td>
-                    <td>
-                    {% render_field new_test_form.test_date class="form-control form-control-sm" placeholder=new_test_form.test_date.label %}
-                    {% for error in new_test_form.test_date.errors %}
-                    <span class="help-block">{{ error }}</span>
-                    {% endfor %}
-                    </td>
-                    <td>
-                    {% render_field new_test_form.listening class="form-control form-control-sm" placeholder=new_test_form.listening.label %}
-                    {% for error in new_test_form.listening.errors %}
-                    <span class="help-block">{{ error }}</span>
-                    {% endfor %}
-                    </td>
-                    <td>
-                    {% render_field new_test_form.reading class="form-control form-control-sm" placeholder=new_test_form.reading.label   %}
-                    {% for error in new_test_form.reading.errors %}
-                    <span class="help-block">{{ error }}</span>
-                    {% endfor %}
-                    </td>
-                    <td>
-                    {% render_field new_test_form.writing class="form-control form-control-sm" placeholder=new_test_form.writing.label   %}
-                    {% for error in new_test_form.writing.errors %}
-                    <span class="help-block">{{ error }}</span>
-                    {% endfor %}
-                    </td>
-                    <td>
-                    {% render_field new_test_form.speaking class="form-control form-control-sm" placeholder=new_test_form.speaking.label  %}
-                    {% for error in new_test_form.speaking.errors %}
-                    <span class="help-block">{{ error }}</span>
-                    {% endfor %}
-                    </td>
-                    <td><button type="submit" class="btn btn-sm btn-success" name="add_test" value="True"><i class="fa fa-check"></i> Submit</i></button></td>
-                  </tr>
-                  </form>
-                </tbody>
-              </table>
-            </div>
-            <!-- End Table Striped Rows -->
-          </div>
-          <br/><br/>
         </div>
       </div>
     </div>
@@ -321,5 +207,120 @@
       </div>
     </div>
   </section>
+
+  <section>
+    <div class="container g-py-5">
+      <div class="row justify-content-center">
+        <div class="col-sm-12">
+          <h2 class="h6 g-color-black mb-3"><i>My Previous Test Results (If applicable)</i></h2>
+          <div class="shortcode-html">
+            <!-- Table Striped Rows -->
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Listening Score</th>
+                    <th>Reading Score</th>
+                    <th>Writing Score</th>
+                    <th>Speaking Score</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for test in tests %}       
+                  <tr>
+                    <td>{{ test.test_type }}</td>
+                    <td>{{ test.test_date }}</td>
+                    <td>{{ test.listening }}</td>
+                    <td>{{ test.reading }}</td>
+                    <td>{{ test.writing }}</td>
+                    <td>{{ test.speaking }}</td>
+                    <td>
+                      <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger" name="delete_test" value="{{ test.id }}"><i class="fa fa-trash-o"></i> Delete</i></button>
+                      </form>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            <!-- End Table Striped Rows -->
+          </div>
+          <br/>
+          <h2 class="h6 g-color-black mb-3"><i>Add More Test Results (If applicable)</i></h2>
+          <div class="shortcode-html">
+            <!-- Table Striped Rows -->
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Listening Score</th>
+                    <th>Reading Score</th>
+                    <th>Writing Score</th>
+                    <th>Speaking Score</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <form method="post">
+                  <tr>
+                    {{ new_test_form.non_field_errors }}
+                    {% csrf_token %}
+                    <td>
+                    {% render_field new_test_form.test_type class="form-control form-control-lg" placeholder=new_test_form.test_type.label %}
+                    {% for error in new_test_form.test_type.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_test_form.test_date class="form-control form-control-sm" placeholder=new_test_form.test_date.label %}
+                    {% for error in new_test_form.test_date.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_test_form.listening class="form-control form-control-sm" placeholder=new_test_form.listening.label %}
+                    {% for error in new_test_form.listening.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_test_form.reading class="form-control form-control-sm" placeholder=new_test_form.reading.label   %}
+                    {% for error in new_test_form.reading.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_test_form.writing class="form-control form-control-sm" placeholder=new_test_form.writing.label   %}
+                    {% for error in new_test_form.writing.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td>
+                    {% render_field new_test_form.speaking class="form-control form-control-sm" placeholder=new_test_form.speaking.label  %}
+                    {% for error in new_test_form.speaking.errors %}
+                    <span class="help-block">{{ error }}</span>
+                    {% endfor %}
+                    </td>
+                    <td><button type="submit" class="btn btn-sm btn-success" name="add_test" value="True"><i class="fa fa-check"></i> Submit</i></button></td>
+                  </tr>
+                  </form>
+                </tbody>
+              </table>
+            </div>
+            <!-- End Table Striped Rows -->
+          </div>
+          <br/><br/>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 {% endblock %} 

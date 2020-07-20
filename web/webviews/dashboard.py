@@ -55,7 +55,6 @@ def dashboard(request):
          print('request.POST:', request.POST)
          Application.objects.filter(applicant = user).get(pk = request.POST.get('delete_application')).delete()
 
-   from web.urls import DB_SCRUM_TYPE_POSTGRAD
    from web.urls import DB_SCRUM_TYPE_IELTS
    from web.urls import DB_SCRUM_TYPE_TOEFL 
 
@@ -66,7 +65,6 @@ def dashboard(request):
 
          'user_is_verified'          : user_is_verified,
 
-         'grad_scrum'                : DB_SCRUM_TYPE_POSTGRAD,
          'ielts_scrum'               : DB_SCRUM_TYPE_IELTS,
          'toefl_scrum'               : DB_SCRUM_TYPE_TOEFL,
 

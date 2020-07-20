@@ -26,7 +26,7 @@ def applications_view(request):
       sprint_id = scrum.get_current_sprint_id() 
       applications = Application.objects.filter(app_type = scrum) 
 
-      for idx in range(3):
+      for idx in range(5):
          apps = []
          sprint = scrum.get_sprint_info(sprint_id + idx)
          for application in applications:

@@ -32,17 +32,15 @@ token_generator          = None
 DB_SCRUM_TYPES           = {}
 DB_SCRUM_TYPE_IELTS      = None
 DB_SCRUM_TYPE_TOEFL      = None
-DB_SCRUM_TYPE_POSTGRAD   = None
 
 DB_APP_TYPES             = {}
 DB_APP_TYPE_IELTS        = None
 DB_APP_TYPE_TOEFL        = None
-DB_APP_TYPE_POSTGRAD     = None
 
 DB_STATUS_TYPES          = {}
 DB_STATUS_TYPE_ACTIVE    = None
 DB_STATUS_TYPE_QUEUED    = None
-DB_STATUS_TYPE_POSTGRAD  = None
+DB_STATUS_TYPE_EXPIRED   = None
 
 urlpatterns = [
 
@@ -92,12 +90,10 @@ def dev_init():
    global DB_SCRUM_TYPES
    global DB_SCRUM_TYPE_IELTS 
    global DB_SCRUM_TYPE_TOEFL 
-   global DB_SCRUM_TYPE_POSTGRAD
 
    global DB_APP_TYPES
    global DB_APP_TYPE_IELTS
    global DB_APP_TYPE_TOEFL
-   global DB_APP_TYPE_POSTGRAD
 
    global DB_STATUS_TYPES
    global DB_STATUS_TYPE_ACTIVE 
@@ -106,11 +102,9 @@ def dev_init():
 
    DB_SCRUM_TYPE_IELTS        = Scrum.objects.get(name = 'ielts')
    DB_SCRUM_TYPE_TOEFL        = Scrum.objects.get(name = 'toefl')
-   DB_SCRUM_TYPE_POSTGRAD     = Scrum.objects.get(name = 'postgrad')
 
    DB_SCRUM_TYPES['ielts']    = DB_SCRUM_TYPE_IELTS
    DB_SCRUM_TYPES['toefl']    = DB_SCRUM_TYPE_TOEFL
-   DB_SCRUM_TYPES['postgrad'] = DB_SCRUM_TYPE_POSTGRAD
 
    DB_STATUS_TYPE_EXPIRED = ApplicationStatus.objects.get(name = 'expired') 
    DB_STATUS_TYPE_QUEUED  = ApplicationStatus.objects.get(name = 'queued') 
@@ -122,11 +116,9 @@ def dev_init():
 
    DB_APP_TYPE_IELTS     = Scrum.objects.get(name = 'ielts')
    DB_APP_TYPE_TOEFL     = Scrum.objects.get(name = 'toefl')
-   DB_APP_TYPE_POSTGRAD  = Scrum.objects.get(name = 'postgrad')
 
    DB_APP_TYPES['ielts']    = DB_APP_TYPE_IELTS
    DB_APP_TYPES['toefl']    = DB_APP_TYPE_TOEFL
-   DB_APP_TYPES['postgrad'] = DB_APP_TYPE_POSTGRAD
 
    token_generator = TokenGenerator()
 
